@@ -1,0 +1,116 @@
+<div class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2"></div>
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header card-header-danger">
+                        <h4 class="card-title">Add Riders</h4>
+                        <p class="card-category">Enter the details</p>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <form class="my-form" [formGroup]="addForm" (ngSubmit)="createRider()">
+
+                                <div class="col-md-12">
+                                    <mat-form-field class="full-width">
+                                        <mat-label>First Name*</mat-label>
+                                        <input matInput placeholder="First Name" formControlName="dt_fname" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_fname.errors }">
+                                    </mat-form-field>
+                                    <div *ngIf="submitted && !!f.dt_fname.errors" class="invalid-feedback">
+                                        <div *ngIf="!!f.dt_fname.errors.required" style="color: red">First Name is required
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-12">
+                                    <mat-form-field class="full-width">
+                                        <mat-label>Last Name*</mat-label>
+                                        <input matInput placeholder="Last Name" formControlName="dt_lname" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_lname.errors }">
+                                    </mat-form-field>
+                                    <div *ngIf="submitted && !!f.dt_lname.errors" class="invalid-feedback">
+                                        <div *ngIf="!!f.dt_lname.errors.required" style="color: red">Last Name is required
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <mat-form-field class="full-width">
+                                        <mat-label>NIC*</mat-label>
+                                        <input matInput placeholder="NIC" formControlName="dt_nic" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_nic.errors }">
+                                    </mat-form-field>
+                                    <div *ngIf="submitted && !!f.dt_nic.errors" class="invalid-feedback">
+                                        <div *ngIf="!!f.dt_nic.errors.required" style="color: red">NIC is required
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <mat-form-field class="full-width">
+                                        <mat-label>Address*</mat-label>
+                                        <input matInput placeholder="Address" formControlName="dt_address" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_address.errors }">
+                                    </mat-form-field>
+                                    <div *ngIf="submitted && !!f.dt_address.errors" class="invalid-feedback">
+                                        <div *ngIf="!!f.dt_address.errors.required" style="color: red">Address is required
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <mat-form-field class="full-width">
+                                        <mat-label>Branch</mat-label>
+                                        <input matInput placeholder="Branch (Optional)" formControlName="dt_branch" class="form-control">
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <mat-form-field class="full-width">
+                                        <mat-label>Contact Number*</mat-label>
+                                        <input matInput placeholder="Contact Number" formControlName="dt_number" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_number.errors }">
+                                    </mat-form-field>
+                                    <div *ngIf="submitted && !!f.dt_number.errors" class="invalid-feedback">
+                                        <div *ngIf="!!f.dt_number.errors.required" style="color: red">Contact Number is required
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <mat-form-field class="full-width">
+                                        <mat-label>Vehicle Type*</mat-label>
+                                        <input matInput placeholder="Vehicle Type" formControlName="dt_vtype" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_vtype.errors }">
+                                    </mat-form-field>
+                                    <div *ngIf="submitted && !!f.dt_vtype.errors" class="invalid-feedback">
+                                        <div *ngIf="!!f.dt_vtype.errors.required" style="color: red">Vehicle Type is required
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <mat-form-field class="full-width">
+                                        <mat-label>Vehicle Number*</mat-label>
+                                        <input matInput placeholder="Vehicle Number" formControlName="dt_vnumber" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_vnumber.errors }">
+                                    </mat-form-field>
+                                    <div *ngIf="submitted && !!f.dt_vnumber.errors" class="invalid-feedback">
+                                        <div *ngIf="!!f.dt_vnumber.errors.required" style="color: red">Vehicle Number is required
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-12">
+                                    <div class="row justify-content-center align-items-center">
+                                        <div class="col-md-12">
+                                            <button mat-raised-button class="btn btn-danger pull-left" type="submit">Add Rider
+                                                </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

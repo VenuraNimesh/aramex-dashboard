@@ -1,0 +1,99 @@
+<div class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2"></div>
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header card-header-danger">
+                        <h4 class="card-title">Add Orders</h4>
+                        <p class="card-category">Enter the details</p>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <form class="my-form" [formGroup]="addForm" (ngSubmit)="createOrder()">
+
+                                <div class="col-md-12">
+                                    <mat-form-field class="full-width">
+                                        <mat-label>Customer Name*</mat-label>
+                                        <input matInput placeholder="Customer Name" formControlName="dt_name" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_name.errors }">
+                                    </mat-form-field>
+                                    <div *ngIf="submitted && !!f.dt_name.errors" class="invalid-feedback">
+                                        <div *ngIf="!!f.dt_name.errors.required" style="color: red">Customer Name is required
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-12">
+                                    <mat-form-field class="full-width">
+                                        <mat-label>Delivery Address*</mat-label>
+                                        <input matInput placeholder="Delivery Address" formControlName="dt_address" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_address.errors }">
+                                    </mat-form-field>
+                                    <div *ngIf="submitted && !!f.dt_address.errors" class="invalid-feedback">
+                                        <div *ngIf="!!f.dt_address.errors.required" style="color: red">Delivery Address is required
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <mat-form-field class="full-width">
+                                        <mat-label>Order ID*</mat-label>
+                                        <input matInput placeholder="Order ID" formControlName="dt_orderID" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_orderID.errors }">
+                                    </mat-form-field>
+                                    <div *ngIf="submitted && !!f.dt_orderID.errors" class="invalid-feedback">
+                                        <div *ngIf="!!f.dt_orderID.errors.required" style="color: red">Order ID is required
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <mat-form-field class="col-md-12">
+                                    <mat-label>Riders*</mat-label>
+                                    <mat-select formControlName="dt_rider" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_rider.errors }">
+                                        <mat-option *ngFor="let name of ridersNameArr" [value]="name">
+                                            {{name}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                                <div *ngIf="submitted && !!f.dt_rider.errors" class="invalid-feedback">
+                                    <div *ngIf="!!f.dt_rider.errors.required " style="color: red">Rider is required
+                                    </div>
+                                </div>
+
+                                <br>
+                                <div class="col-md-12">
+                                    <mat-radio-group (change)="paymentType($event)" style="display:flex; justify-content: space-around;">
+                                        <mat-radio-button class="example-margin" [checked]="activeState" value="COD">COD</mat-radio-button>
+                                        <mat-radio-button class="example-margin" [checked]="!activeState" value="Paid">Paid</mat-radio-button>
+                                    </mat-radio-group>
+                                </div>
+
+                                <div *ngIf="isCod">
+                                    <div class="col-md-12">
+                                        <mat-form-field class="full-width">
+                                            <mat-label>COD Amount*</mat-label>
+                                            <input matInput placeholder="COD Amount" formControlName="dt_cod" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_cod.errors }">
+                                        </mat-form-field>
+                                        <div *ngIf="submitted && !!f.dt_cod.errors" class="invalid-feedback">
+                                            <div *ngIf="!!f.dt_cod.errors.required" style="color: red">COD Amount is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+
+                                <div class="col-md-12">
+                                    <div class="row justify-content-center align-items-center">
+                                        <div class="col-md-12">
+                                            <button mat-raised-button class="btn btn-danger pull-left" type="submit">Add Order
+                                                </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

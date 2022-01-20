@@ -1,0 +1,135 @@
+<div class="main-content">
+    <div class="container-fluid">
+
+        <form class="my-form" [formGroup]="addForm" (ngSubmit)="filterByDate()">
+            <div class="row">
+                <mat-form-field class="col-md-4">
+                    <input matInput [matDatepicker]="picker" placeholder="Choose Start date" formControlName="startPicker1" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.startPicker1.errors }">
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+                <div *ngIf="submitted && !!f.startPicker1.errors" class="invalid-feedback">
+                    <div *ngIf="!!f.startPicker1.errors.required" style="color: red">Starting Date is required</div>
+                </div>
+
+                <mat-form-field class="col-md-4">
+                    <input matInput [matDatepicker]="picker1" placeholder="Choose End date" formControlName="endPicker1" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.endPicker1.errors }">
+                    <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                    <mat-datepicker #picker1></mat-datepicker>
+                </mat-form-field>
+                <div *ngIf="submitted && !!f.endPicker1.errors" class="invalid-feedback">
+                    <div *ngIf="!!f.endPicker1.errors.required" style="color: red">Starting Date is required</div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="row justify-content-center align-items-center">
+                        <div class="col-md-4">
+                            <button mat-raised-button class="btn btn-danger pull-left" type="submit">Filter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header card-header-warning">
+                    <h4 class="card-title ">Search By Rider</h4>
+                </div>
+                <div class="card-body">
+
+                    <form class="new-form">
+
+                        <mat-form-field class="full-width">
+                            <mat-label>Riders</mat-label>
+                            <mat-select formControlName="dt_name" class="form-control" (selectionChange)="selectChangeHandler($event.value)">
+                                <mat-option *ngFor="let name of ridersNameArr" [value]="name">
+                                    {{name}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </form>
+
+                    <div class="card">
+                        <div class="card-header card-header-warning">
+                            <h4 class="card-title">View Orders</h4>
+                        </div>
+                        <div class="table-responsive">
+                            <div class="table-responsive">
+                                <table mat-table [dataSource]="dataSource" class="table table-striped">
+
+                                    <ng-container matColumnDef="orderID">
+                                        <th mat-header-cell *matHeaderCellDef> Order ID </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.orderID}} </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="customerName">
+                                        <th mat-header-cell *matHeaderCellDef> Customer Name </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.customerName}} </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="address">
+                                        <th mat-header-cell *matHeaderCellDef> Address </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.address}} </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="codAmount">
+                                        <th mat-header-cell *matHeaderCellDef> COD Amount </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.codAmount}} </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="createdDate">
+                                        <th mat-header-cell *matHeaderCellDef> Created Date </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.createdDate}} </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="rider">
+                                        <th mat-header-cell *matHeaderCellDef> Rider </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.rider}} </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="qrCode">
+                                        <th mat-header-cell *matHeaderCellDef> QR </th>
+                                        <td mat-cell *matCellDef="let element">
+                                            <div *ngIf="element.qrCode"><img src="data:image/png;base64,{{element.qrCode}}" width="100px" height="100px"></div>
+                                        </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="checkBox">
+                                        <th mat-header-cell *matHeaderCellDef> </th>
+                                        <td mat-cell *matCellDef="let element">
+                                            <div class="form-check">
+                                                <label class="form-check-label">
+                                                      <input class="form-check-input" type="checkbox" value="" (change)="getCheckboxValues($event,element)" checked>
+                                                      <span class="form-check-sign">
+                                                          <span class="check"></span>
+                                                      </span>
+                                                  </label>
+                                            </div>
+                                        </td>
+                                    </ng-container>
+
+                                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                                </table>
+
+                                <div class="row" style="display: flex; justify-content: space-between;">
+                                    <div class="col-md-4">
+                                        <button mat-raised-button class="btn btn-success pull-left" type="submit" (click)="printOrders()">Print</button>
+                                    </div>
+
+                                    <div>
+                                        <mat-paginator #paginator [pageSizeOptions]="[20, 50, 100]" showFirstLastButtons>
+                                        </mat-paginator>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
