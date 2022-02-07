@@ -4,12 +4,19 @@
             <div class="col-md-1"></div>
             <div class="col-md-10">
                 <div class="card">
+                    <br>
                     <div class="card-header card-header-danger">
                         <h4 class="card-title ">Search By Rider Name</h4>
                     </div>
                     <div class="card-body">
-                        <div>
-                            <!-- <form class="my-form" [formGroup]="viewForm">
+                        <mat-label>Riders</mat-label>
+                        <mat-select class="form-control" (selectionChange)="selectChangeHandler($event.value)">
+                            <mat-option *ngFor="let name of ridersNameArr" [value]="name">
+                                {{name}}
+                            </mat-option>
+                        </mat-select>
+
+                        <!-- <form class="my-form" [formGroup]="viewForm">
 
                                 <mat-form-field class="full-width">
                                     <mat-label>Device Type</mat-label>
@@ -20,66 +27,66 @@
                                     </mat-select>
                                 </mat-form-field>
                             </form> -->
-                            <br>
-                            <div class="card">
-                                <div class="card-header card-header-danger">
-                                    <h4 class="card-title ">Rider Details</h4>
-                                </div>
-                                <div class="table-responsive">
-                                    <table mat-table [dataSource]="ridersArr" class="table table-striped">
+                        <br>
+                        <div class="card">
+                            <div class="card-header card-header-danger">
+                                <h4 class="card-title">Rider Details</h4>
+                            </div>
+                            <div class="table-responsive">
+                                <table mat-table [dataSource]="dataSourceNew" class="table table-striped">
 
-                                        <ng-container matColumnDef="firstName">
-                                            <th mat-header-cell *matHeaderCellDef> First Name </th>
-                                            <td mat-cell *matCellDef="let element"> {{element.firstName}} </td>
-                                        </ng-container>
+                                    <ng-container matColumnDef="firstName">
+                                        <th mat-header-cell *matHeaderCellDef> First Name </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.firstName}} </td>
+                                    </ng-container>
 
-                                        <ng-container matColumnDef="lastName">
-                                            <th mat-header-cell *matHeaderCellDef> Last Name </th>
-                                            <td mat-cell *matCellDef="let element"> {{element.lastName}} </td>
-                                        </ng-container>
+                                    <ng-container matColumnDef="lastName">
+                                        <th mat-header-cell *matHeaderCellDef> Last Name </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.lastName}} </td>
+                                    </ng-container>
 
-                                        <ng-container matColumnDef="nic">
-                                            <th mat-header-cell *matHeaderCellDef> NIC </th>
-                                            <td mat-cell *matCellDef="let element"> {{element.nic}} </td>
-                                        </ng-container>
+                                    <ng-container matColumnDef="nic">
+                                        <th mat-header-cell *matHeaderCellDef> NIC </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.nic}} </td>
+                                    </ng-container>
 
-                                        <ng-container matColumnDef="address">
-                                            <th mat-header-cell *matHeaderCellDef> Address </th>
-                                            <td mat-cell *matCellDef="let element"> {{element.address}} </td>
-                                        </ng-container>
+                                    <ng-container matColumnDef="address">
+                                        <th mat-header-cell *matHeaderCellDef> Address </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.address}} </td>
+                                    </ng-container>
 
-                                        <ng-container matColumnDef="branch">
-                                            <th mat-header-cell *matHeaderCellDef> Branch </th>
-                                            <td mat-cell *matCellDef="let element"> {{element.branch}} </td>
-                                        </ng-container>
+                                    <ng-container matColumnDef="branch">
+                                        <th mat-header-cell *matHeaderCellDef> Branch </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.branch}} </td>
+                                    </ng-container>
 
-                                        <ng-container matColumnDef="contactNo">
-                                            <th mat-header-cell *matHeaderCellDef> Contact Number </th>
-                                            <td mat-cell *matCellDef="let element"> {{element.contactNo}} </td>
-                                        </ng-container>
+                                    <ng-container matColumnDef="contactNo">
+                                        <th mat-header-cell *matHeaderCellDef> Contact Number </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.contactNo}} </td>
+                                    </ng-container>
 
-                                        <ng-container matColumnDef="edit">
-                                            <th mat-header-cell *matHeaderCellDef> </th>
-                                            <td mat-cell *matCellDef="let element">
-                                                <button mat-raised-button type="button" matTooltip="Edit Task" [matTooltipPosition]="'above'" class="btn btn-primary btn-link btn-sm btn-just-icon" (click)="triggerModal(modalData, element)">
+                                    <ng-container matColumnDef="edit">
+                                        <th mat-header-cell *matHeaderCellDef> </th>
+                                        <td mat-cell *matCellDef="let element">
+                                            <button mat-raised-button type="button" matTooltip="Edit Task" [matTooltipPosition]="'above'" class="btn btn-primary btn-link btn-sm btn-just-icon" (click)="triggerModal(modalData, element)">
                                                     <i class="material-icons">edit</i>
                                                 </button>
-                                            </td>
-                                        </ng-container>
+                                        </td>
+                                    </ng-container>
 
-                                        <ng-container matColumnDef="delete">
-                                            <th mat-header-cell *matHeaderCellDef> </th>
-                                            <td mat-cell *matCellDef="let element">
-                                                <button mat-raised-button type="button" matTooltip="Remove" [matTooltipPosition]="'above'" class="btn btn-danger btn-link btn-sm btn-just-icon" (click)="deleteRider(element.nic)">
+                                    <ng-container matColumnDef="delete">
+                                        <th mat-header-cell *matHeaderCellDef> </th>
+                                        <td mat-cell *matCellDef="let element">
+                                            <button mat-raised-button type="button" matTooltip="Remove" [matTooltipPosition]="'above'" class="btn btn-danger btn-link btn-sm btn-just-icon" (click)="deleteRider(element.nic)">
                                                     <i class="material-icons">close</i>
                                                 </button>
-                                            </td>
-                                        </ng-container>
+                                        </td>
+                                    </ng-container>
 
-                                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-                                        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 
-                                        <!-- <td class="td-actions text-right">
+                                    <!-- <td class="td-actions text-right">
                                             <button mat-raised-button type="button" matTooltip="Edit Task" [matTooltipPosition]="'above'" class="btn btn-primary btn-link btn-sm btn-just-icon" (click)="triggerModal(modalData)">
                                                 <i class="material-icons">edit</i>
                                             </button>
@@ -88,26 +95,26 @@
                                             </button>
                                         </td> -->
 
-                                        <ng-template #modalData let-modal>
-                                            <div class="modal-header">
-                                                <h4 class="modal-title" id="modal-basic-title">Update</h4>
-                                                <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+                                    <ng-template #modalData let-modal>
+                                        <div class="modal-header">
+                                            <h4 class="modal-title" id="modal-basic-title">Update</h4>
+                                            <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
                                                     <span aria-hidden="true">×</span>
                                                 </button>
-                                            </div>
-                                            <form class="my-form" [formGroup]="updateForm" (ngSubmit)="updateRider()">
+                                        </div>
+                                        <form class="my-form" [formGroup]="updateForm" (ngSubmit)="updateRider()">
 
-                                                <div class="col-md-12">
-                                                    <mat-form-field class="full-width">
-                                                        <mat-label>Full Name</mat-label>
-                                                        <input matInput placeholder="Full Name" formControlName="dt_fname" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_fname.errors }">
-                                                    </mat-form-field>
-                                                    <div *ngIf="submitted && !!f.dt_fname.errors" class="invalid-feedback">
-                                                        <div *ngIf="!!f.dt_fname.errors.required" style="color: red">Full Name is required
-                                                        </div>
+                                            <div class="col-md-12">
+                                                <mat-form-field class="full-width">
+                                                    <mat-label>Full Name</mat-label>
+                                                    <input matInput placeholder="Full Name" formControlName="dt_fname" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_fname.errors }">
+                                                </mat-form-field>
+                                                <div *ngIf="submitted && !!f.dt_fname.errors" class="invalid-feedback">
+                                                    <div *ngIf="!!f.dt_fname.errors.required" style="color: red">Full Name is required
                                                     </div>
                                                 </div>
-                                                <!-- <div class="col-md-12">
+                                            </div>
+                                            <!-- <div class="col-md-12">
                                                     <mat-form-field class="full-width">
                                                         <mat-label>Last Name</mat-label>
                                                         <input matInput placeholder="Last Name" formControlName="dt_lname" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_lname.errors }">
@@ -118,84 +125,84 @@
                                                     </div>
                                                 </div> -->
 
-                                                <div class="col-md-12">
-                                                    <mat-form-field class="full-width">
-                                                        <mat-label>NIC*</mat-label>
-                                                        <input matInput placeholder="NIC" formControlName="dt_nic" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_nic.errors }">
-                                                    </mat-form-field>
-                                                    <div *ngIf="submitted && !!f.dt_nic.errors" class="invalid-feedback">
-                                                        <div *ngIf="!!f.dt_nic.errors.required" style="color: red">NIC is required
-                                                        </div>
+                                            <div class="col-md-12">
+                                                <mat-form-field class="full-width">
+                                                    <mat-label>NIC*</mat-label>
+                                                    <input matInput placeholder="NIC" formControlName="dt_nic" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_nic.errors }">
+                                                </mat-form-field>
+                                                <div *ngIf="submitted && !!f.dt_nic.errors" class="invalid-feedback">
+                                                    <div *ngIf="!!f.dt_nic.errors.required" style="color: red">NIC is required
                                                     </div>
                                                 </div>
+                                            </div>
 
-                                                <div class="col-md-12">
-                                                    <mat-form-field class="full-width">
-                                                        <mat-label>Address*</mat-label>
-                                                        <input matInput placeholder="Address" formControlName="dt_address" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_address.errors }">
-                                                    </mat-form-field>
-                                                    <div *ngIf="submitted && !!f.dt_address.errors" class="invalid-feedback">
-                                                        <div *ngIf="!!f.dt_address.errors.required" style="color: red">Address is required
-                                                        </div>
+                                            <div class="col-md-12">
+                                                <mat-form-field class="full-width">
+                                                    <mat-label>Address*</mat-label>
+                                                    <input matInput placeholder="Address" formControlName="dt_address" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_address.errors }">
+                                                </mat-form-field>
+                                                <div *ngIf="submitted && !!f.dt_address.errors" class="invalid-feedback">
+                                                    <div *ngIf="!!f.dt_address.errors.required" style="color: red">Address is required
                                                     </div>
                                                 </div>
+                                            </div>
 
-                                                <div class="col-md-12">
-                                                    <mat-form-field class="full-width">
-                                                        <mat-label>Branch</mat-label>
-                                                        <input matInput placeholder="Branch (Optional)" formControlName="dt_branch" class="form-control">
-                                                    </mat-form-field>
-                                                </div>
+                                            <div class="col-md-12">
+                                                <mat-form-field class="full-width">
+                                                    <mat-label>Branch</mat-label>
+                                                    <input matInput placeholder="Branch (Optional)" formControlName="dt_branch" class="form-control">
+                                                </mat-form-field>
+                                            </div>
 
-                                                <div class="col-md-12">
-                                                    <mat-form-field class="full-width">
-                                                        <mat-label>Contact Number*</mat-label>
-                                                        <input matInput placeholder="Contact Number" formControlName="dt_number" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_number.errors }">
-                                                    </mat-form-field>
-                                                    <div *ngIf="submitted && !!f.dt_number.errors" class="invalid-feedback">
-                                                        <div *ngIf="!!f.dt_number.errors.required" style="color: red">Contact Number is required
-                                                        </div>
+                                            <div class="col-md-12">
+                                                <mat-form-field class="full-width">
+                                                    <mat-label>Contact Number*</mat-label>
+                                                    <input matInput placeholder="Contact Number" formControlName="dt_number" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_number.errors }">
+                                                </mat-form-field>
+                                                <div *ngIf="submitted && !!f.dt_number.errors" class="invalid-feedback">
+                                                    <div *ngIf="!!f.dt_number.errors.required" style="color: red">Contact Number is required
                                                     </div>
                                                 </div>
+                                            </div>
 
-                                                <div class="col-md-12">
-                                                    <mat-form-field class="full-width">
-                                                        <mat-label>Vehicle Type*</mat-label>
-                                                        <input matInput placeholder="Vehicle Type" formControlName="dt_vtype" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_vtype.errors }">
-                                                    </mat-form-field>
-                                                    <div *ngIf="submitted && !!f.dt_vtype.errors" class="invalid-feedback">
-                                                        <div *ngIf="!!f.dt_vtype.errors.required" style="color: red">Vehicle Type is required
-                                                        </div>
+                                            <div class="col-md-12">
+                                                <mat-form-field class="full-width">
+                                                    <mat-label>Vehicle Type*</mat-label>
+                                                    <input matInput placeholder="Vehicle Type" formControlName="dt_vtype" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_vtype.errors }">
+                                                </mat-form-field>
+                                                <div *ngIf="submitted && !!f.dt_vtype.errors" class="invalid-feedback">
+                                                    <div *ngIf="!!f.dt_vtype.errors.required" style="color: red">Vehicle Type is required
                                                     </div>
                                                 </div>
+                                            </div>
 
-                                                <div class="col-md-12">
-                                                    <mat-form-field class="full-width">
-                                                        <mat-label>Vehicle Number*</mat-label>
-                                                        <input matInput placeholder="Vehicle Number" formControlName="dt_vnumber" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_vnumber.errors }">
-                                                    </mat-form-field>
-                                                    <div *ngIf="submitted && !!f.dt_vnumber.errors" class="invalid-feedback">
-                                                        <div *ngIf="!!f.dt_vnumber.errors.required" style="color: red">Vehicle Number is required
-                                                        </div>
+                                            <div class="col-md-12">
+                                                <mat-form-field class="full-width">
+                                                    <mat-label>Vehicle Number*</mat-label>
+                                                    <input matInput placeholder="Vehicle Number" formControlName="dt_vnumber" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_vnumber.errors }">
+                                                </mat-form-field>
+                                                <div *ngIf="submitted && !!f.dt_vnumber.errors" class="invalid-feedback">
+                                                    <div *ngIf="!!f.dt_vnumber.errors.required" style="color: red">Vehicle Number is required
                                                     </div>
                                                 </div>
+                                            </div>
 
-                                                <div class="col-md-12">
-                                                    <div class="row justify-content-center align-items-center">
-                                                        <div class="col-md-12">
-                                                            <button mat-raised-button color="primary" type="submit" class="btn btn-success">Update Rider
+                                            <div class="col-md-12">
+                                                <div class="row justify-content-center align-items-center">
+                                                    <div class="col-md-12">
+                                                        <button mat-raised-button color="primary" type="submit" class="btn btn-success">Update Rider
                                                                 </button>
-                                                        </div>
                                                     </div>
                                                 </div>
+                                            </div>
 
-                                            </form>
-                                        </ng-template>
+                                        </form>
+                                    </ng-template>
 
-                                    </table>
-                                </div>
+                                </table>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>

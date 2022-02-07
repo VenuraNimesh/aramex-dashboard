@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { UserService } from '../../user-management/user.service';
 import { FormControl, Validators, FormGroup, FormBuilder } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -9,6 +9,10 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material';
 import { ModalDismissReasons, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Rider } from 'app/models/rider-model';
+import jspdf from 'jspdf';  
+import html2canvas from 'html2canvas';
+import autoTable, { Cell, CellHookData } from 'jspdf-autotable'
+
 
 @Component({
   selector: 'app-print-orders',
@@ -37,6 +41,10 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
   closeModal: string | undefined;
 
   @ViewChild('paginator', { static: false }) paginator: MatPaginator;
+
+  @ViewChild('content', {static: false}) content: ElementRef;
+
+  @ViewChild('check', {static: false}) check: ElementRef;
   
   constructor(
     private orderService: OrderService,
@@ -52,6 +60,9 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
       this.ordersArr = orderData as Array<Order>;
       console.log("Orders",this.ordersArr)
       this.orderCount = this.ordersArr.length;
+
+      //Initially printing array is equal to all the orders of the day
+      this.printingOrdersArr = this.ordersArr;
 
       this.dataSource = new MatTableDataSource(this.ordersArr);
       this.dataSource.paginator = this.paginator;
@@ -98,6 +109,7 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
     this.orderService.getOrderByDate(startDate, endDate).subscribe((data)=> {
       console.log("docREd",data)
       this.filteredOrdersArr = data;
+      this.printingOrdersArr = data;
       this.dataSource = new MatTableDataSource(data);
     })
   }
@@ -158,8 +170,155 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
 
   printOrders(){
     //let w = window.open('width=300,height=400')
-    window.print();
+    //window.print();
+    
+   
+    //let DATA = doc.autoTableHtmlToJson()
+  //const doc: jspdf = new jspdf("p", "mm", "a4");
+  // console.log("Printing",this.printingOrdersArr)
+  let DATA = document.getElementById('hello');
+  let DATA3 = document.getElementsByClassName('.checkx');
+  let DATA2 = document.querySelectorAll<HTMLElement>('.checkx')
+
+  for (var i = 0; i < DATA2.length; i ++) {
+    DATA2[i].style.display = 'none';
+}
+  
+
+  //let DATA1 = DATA.removeChild(DATA3);
+  console.log("data",DATA)
+  console.log("data3",DATA3)
+
+  html2canvas(DATA).then(canvas => {
+        
+    let fileWidth = 208;
+    let fileHeight = canvas.height * fileWidth / canvas.width;
+    
+   const FILEURI = canvas.toDataURL('image/png')
+    let PDF = new jspdf('p', 'mm', 'a4');
+    let position = 0;
+    PDF.addImage(FILEURI, 'PNG', 0, position, fileWidth, fileHeight)
+    
+    //PDF.save('angular-demo.pdf');
+    PDF.output("dataurlnewwindow");
+    PDF.save('AramexReport.pdf')
+
+    for (var i = 0; i < DATA2.length; i ++) {
+      DATA2[i].style.display = 'visible';
   }
+  });     
+
+//   let doc = new jspdf('p', 'mm', 'a4');
+//   const col = [["Order Id", "Customer Name", "Address", "COD Amount", "Date", "QR"]];
+//   let rows = [[]];
+//   let rider: string;
+//   let qrCode;
+
+//   //var data = doc.autoTableHtmlToJson(tablaDatos[0]);
+  
+//   this.printingOrdersArr.forEach(element => {
+
+//     if(element.qrCode){
+//       qrCode = 'data:image/png;base64,'+element.qrCode;
+//       console.log("QR", qrCode)
+//     }
+//     let image = doc.addImage(qrCode, 'PNG', 15, 15, 10, 10);
+//     console.log("Image",image)
+    
+//     let temp = [element.orderID, element.customerName, element.address, element.codAmount, element.createdDate ];
+//     //temp.push(doc.addImage(qrCode, 'JPEG', 15, 15, 10, 10))
+//     console.log("Temp",temp)
+//     rows.push(temp);
+//     rider = element.rider;
+//   });
+
+//   autoTable(doc, {
+//     head: col,
+//     body: rows,
+//     didDrawPage: (dataArg) => { 
+//       dataArg.table.body.forEach(cells => {
+//       let td = cells.raw;
+        
+//         //console.log("Body",cells)
+//       })
+     
+//       // if(qrCode){
+//       //   doc.addImage(qrCode, 'JPEG', 180, 50, 10, 10)
+//       // }
+//      doc.text(rider, dataArg.settings.margin.left, 10);
+//     }
+// }); 
+// //doc.addImage(qrCode, 'PNG',15, 40, 180, 160);
+// doc.save('table.pdf');
+}
+
+printingOrdersUsingArray(){
+  let DATA = document.getElementById('content');
+  console.log("data",DATA)
+
+  let doc = new jspdf('p', 'mm', 'a4');
+  const col = [["Order Id", "Customer Name", "Address", "COD Amount", "Date", "QR"]];
+  let rows = [[]];
+  let rider: string;
+  let qrCode;
+
+  this.printingOrdersArr.forEach(element => {
+
+    if(element.qrCode){
+      qrCode = 'data:image/png;base64,'+element.qrCode;
+      console.log("QR", qrCode)
+    }
+    let image = doc.addImage(qrCode, 'PNG', 15, 15, 10, 10);
+    console.log("Image",image)
+    
+    let temp = [element.orderID, element.customerName, element.address, element.codAmount, element.createdDate ];
+    //temp.push(doc.addImage(qrCode, 'JPEG', 15, 15, 10, 10))
+    console.log("Temp",temp)
+    rows.push(temp);
+    rider = element.rider;
+  });
+
+  autoTable(doc, {
+    head: col,
+    body: rows,
+    didDrawPage: (dataArg) => { 
+      dataArg.table.body.forEach(cells => {
+      let td = cells.raw;
+        
+        //console.log("Body",cells)
+      })
+     
+      // if(qrCode){
+      //   doc.addImage(qrCode, 'JPEG', 180, 50, 10, 10)
+      // }
+     doc.text(rider, dataArg.settings.margin.left, 10);
+    }
+}); 
+//doc.addImage(qrCode, 'PNG',15, 40, 180, 160);
+doc.save('table.pdf');
+}
+
+// printOrderss(){
+//   let doc = new jspdf('p', 'mm', 'a4');
+// autoTable(doc, {
+//   html: '#mytable',
+//   bodyStyles: {minCellHeight: 15},
+//   didDrawCell: function(data) {
+//     if (data.column.index === 5 && data.cell.section === 'body') {
+//        var td = data.cell.raw;
+//        var img = td.getElementsByTagName('img')[0];
+//        var dim = data.cell.height - data.cell.padding('vertical');
+//        var textPos = data.cell.textPos;
+//        doc.addImage(img.src, textPos.x,  textPos.y, dim, dim);
+//     }
+//   }
+// });
+
+//     doc.save("table.pdf");
+  
+// }
+
+  
 
   ngOnInit() {
     this.addForm = this.formBuilder.group({

@@ -5,6 +5,7 @@ import { Rider } from '../../models/rider-model';
 import { RiderService } from '../../services/rider.service';
 import { ModalDismissReasons, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTableDataSource } from '@angular/material';
 
 @Component({
   selector: 'app-view-riders',
@@ -13,8 +14,10 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 })
 export class ViewRidersComponent implements OnInit {
   ridersArr: Array<Rider> = [];
+  ridersNameArr: Array<String> = [];
   updateForm: FormGroup;
   submitted = false;
+  dataSourceNew: MatTableDataSource<any>;
 
   public displayedColumns: string[] = ['firstName', 'lastName', 'nic', 'address', 'branch', 'contactNo', 'edit', 'delete'];
   closeModal: string | undefined;
@@ -28,10 +31,40 @@ export class ViewRidersComponent implements OnInit {
   ) { 
     this.riderService.getAllRiders().subscribe(riderData => {
      this.ridersArr = riderData as Array<Rider>
-     
+     this.dataSourceNew = new MatTableDataSource(riderData);
+
+     this.ridersNameArr = [];
+      riderData.forEach(doc => {
+        let rider = {} as Rider;
+        rider = doc as Rider;
+        let riderName = rider.firstName + ' ' + rider.lastName;
+        this.ridersNameArr.push(riderName);
+      });
+      this.ridersNameArr.push("All")
+      console.log("Rider",this.ridersNameArr)   
     })
 
   }
+
+  viewAllRiders() {
+    this.dataSourceNew = new MatTableDataSource(this.ridersArr);
+  }
+
+  selectChangeHandler(event) {
+  if (event == "All") {
+    this.viewAllRiders();
+  }
+  else {
+    let eventOrdersArr = [];
+    this.ridersArr.forEach(riderDoc => {
+      if ((riderDoc.firstName == (event.split(" "))[0]) && (riderDoc.lastName == (event.split(" "))[1])) {
+        eventOrdersArr.push(riderDoc);
+        this.dataSourceNew = new MatTableDataSource(eventOrdersArr);
+      }
+    })
+    
+  }
+}
 
   ngOnInit() {
     this.updateForm = this.formBuilder.group({
