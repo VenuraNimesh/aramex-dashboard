@@ -1,4 +1,4 @@
-#Instalation guide
+<!-- #Instalation guide
 Install all the node modules in the root folder
  
 1- npm install -g @angular/cli@8.3.4
@@ -254,4 +254,4 @@ Instagram: <https://www.instagram.com/CreativeTimOfficial>
 
 [CHANGELOG]: ./CHANGELOG.md
 
-[version-badge]: https://img.shields.io/badge/version-2.3.0-blue.svg
+[version-badge]: https://img.shields.io/badge/version-2.3.0-blue.svg -->
