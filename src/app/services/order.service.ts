@@ -51,12 +51,14 @@ export class OrderService {
     return this.http.post(environment.API_URL, body);
   }
 
-  addOrders(order:Order){
+  addOrders(order:Order, rider_id:string, orderDate:string){
     return new Promise<void>((resolve, reject) => {
       var docRef = this.firestore.collection('order-table').doc(order.orderID);
-
+      let riderDocRef = this.firestore.collection('rider-table').doc(rider_id).collection('orders').doc(orderDate);
+      
       docRef.get().toPromise().then(function (doc) {
         if (!(doc.exists)) {
+          
           docRef.set(order)
             .then(() => {
               resolve();
@@ -64,6 +66,40 @@ export class OrderService {
             .catch((err) => {
               reject(err)
             })
+
+            riderDocRef.get().toPromise().then(function (doc) {
+              if (!(doc.exists)) {
+                let ordersArr:any = [];
+                ordersArr.push(order.orderID)
+                
+                riderDocRef.set({['ordersArray']: ordersArr})
+                  .then(() => {
+                    resolve();
+                  })
+                  .catch((err) => {
+                    reject(err)
+                  })
+              }
+              else {
+                let ordersArr:any = [];
+                riderDocRef.get().toPromise().then(data => {
+                  ordersArr = (data.data())['ordersArray'];
+                  ordersArr.push(order.orderID)
+                  
+                  riderDocRef.update({['ordersArray']: ordersArr})
+                  .then(() => {
+                    resolve();
+                  })
+                  .catch((err) => {
+                    reject(err)
+                  })
+
+                })
+              }
+      
+            }).catch(function (error) {
+              reject(error);
+            });
         }
         else {
           reject();
@@ -72,7 +108,11 @@ export class OrderService {
       }).catch(function (error) {
         reject(error);
       });
+
+     
     })
+
+
   }
 
   getOrderByDate(startTime: any, endTime:any): Observable<any> {

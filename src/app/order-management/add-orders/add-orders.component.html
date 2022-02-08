@@ -49,8 +49,8 @@
                                 <mat-form-field class="col-md-12">
                                     <mat-label>Riders*</mat-label>
                                     <mat-select formControlName="dt_rider" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_rider.errors }">
-                                        <mat-option *ngFor="let name of ridersNameArr" [value]="name">
-                                            {{name}}
+                                        <mat-option *ngFor="let rider of ridersNameArr" [value]="rider.riderName">
+                                            {{rider.riderName}}
                                         </mat-option>
                                     </mat-select>
                                 </mat-form-field>
