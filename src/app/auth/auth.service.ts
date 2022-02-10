@@ -7,6 +7,7 @@ import { AngularFirestore } from '@angular/fire/firestore';
 import { Validators, FormGroup, FormBuilder } from '@angular/forms';
 import { User } from './../models/user-model';
 import { Role } from './../models/role';
+import {Rider} from '../models/rider-model';
 
 @Injectable({
   providedIn: 'root'
@@ -65,10 +66,10 @@ export class AuthService {
             }
           })
           .catch(err => {
-            this.role.next("error");
+            this.role.next('error');
           });
       } else {
-        this.role.next("error");
+        this.role.next('error');
       }
     });
 
@@ -99,8 +100,8 @@ export class AuthService {
               resolve();
             })
             .catch((err) => {
-              //handle the errror 
-              console.log("Err",err)
+              // handle the errror
+              console.log('Err', err)
             })
         })
         .catch((err) => {
@@ -116,18 +117,43 @@ export class AuthService {
           this.firestore.collection('staff-users').doc(email).get().toPromise()
             .then(doc => {
               if (!doc.exists) {
-                this.loggedIn.next(false);
-                reject();
+
+                  this.firestore.collection('rider-table').doc(email).get().toPromise()
+                      .then(rdoc => {
+                          if (!rdoc.exists) {
+                              this.loggedIn.next(false);
+                              reject();
+                          } else {
+                              let rider = {} as Rider;
+                              rider = rdoc.data() as Rider;
+                              console.log("rider");
+                              console.log(rdoc.data());
+                              console.log(rider);
+                              // user.role = 'rider';
+
+                              if (rider.isActive == true) {
+                                  this.loggedIn.next(true);
+                                  resolve();
+                                  return rider;
+                              } else {
+                                  this.loggedIn.next(false);
+                                  reject('Account has been deactivated');
+                              }
+                          }
+
+                      })
               } else {
                 let user = {} as User;
                 user = doc.data() as User;
+                // user.role = 'admin';
 
                 if (user.isActive == true) {
                   this.loggedIn.next(true);
                   resolve();
+                    return user;
                 } else {
                   this.loggedIn.next(false);
-                  reject("Account has been deactivated");
+                  reject('Account has been deactivated');
                 }
               }
             })
@@ -139,7 +165,7 @@ export class AuthService {
         })
         .catch(err => {
           this.loggedIn.next(false);
-          reject("Email/Password invalid");
+          reject('Email/Password invalid');
         });
     });
   }
@@ -160,5 +186,5 @@ export class AuthService {
       });
   }
 
- 
+
 }

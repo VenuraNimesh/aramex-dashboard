@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/firestore';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { Rider } from '../models/rider-model';
+import {promise} from 'selenium-webdriver';
+import {AngularFireAuth} from '@angular/fire/auth';
 
 @Injectable({
   providedIn: 'root'
@@ -11,8 +13,9 @@ export class RiderService {
   private allRiders$ = new BehaviorSubject(this.allRiders);
 
   constructor(
-    private firestore: AngularFirestore
-  ) { 
+      private afAuth: AngularFireAuth,
+      private firestore: AngularFirestore
+  ) {
     this.firestore.collection('rider-table').snapshotChanges().subscribe(snapShot => {
       this.allRiders = [];
       snapShot.forEach(doc => {
@@ -30,7 +33,10 @@ export class RiderService {
 
   addRiders(rider: Rider) {
     return new Promise<void>((resolve, reject) => {
-      var docRef = this.firestore.collection('rider-table').doc(rider.nic);
+        this.afAuth.auth
+            .createUserWithEmailAndPassword(rider.email, "rider123")
+            .then(res => {
+      const docRef = this.firestore.collection('rider-table').doc(rider.email);
 
       docRef.get().toPromise().then(function (doc) {
         if (!(doc.exists)) {
@@ -49,6 +55,10 @@ export class RiderService {
       }).catch(function (error) {
         reject(error);
       });
+            })
+            .catch((err) => {
+                reject();
+            })
     })
   }
 
@@ -62,7 +72,7 @@ export class RiderService {
         console.log(err)
         reject(rider);
       })
-    })    
+    })
   }
 
   deleteRiders(id:any) {

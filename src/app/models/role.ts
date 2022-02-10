@@ -1,5 +1,6 @@
 export enum Role {
     Admin = 'admin',
     OperationalUser = 'operationalUser',
-    DashboardViewer = 'dashboardViewer'
+    DashboardViewer = 'dashboardViewer',
+    Rider = 'rider'
 }

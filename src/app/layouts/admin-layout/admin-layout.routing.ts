@@ -18,10 +18,11 @@ import { ViewRidersComponent } from 'app/riders-management/view-riders/view-ride
 import { UpdateRidersComponent } from 'app/riders-management/update-riders/update-riders.component';
 import { AddOrdersComponent } from 'app/order-management/add-orders/add-orders.component';
 import { PrintOrdersComponent } from 'app/order-management/print-orders/print-orders.component';
+import {DashboardRiderComponent} from '../../dashboard-rider/dashboard-rider.component';
 
 export const AdminLayoutRoutes: Routes = [
     { path: '', redirectTo: 'dashboard' },
-    { path: 'dashboard', component: DashboardComponent },
+    { path: 'dashboard', component: [Role.Admin] ? DashboardRiderComponent : DashboardComponent},
     // { path: 'user-profile', component: UserProfileComponent },
     // { path: 'table-list', component: TableListComponent },
     // { path: 'typography', component: TypographyComponent },
@@ -29,12 +30,12 @@ export const AdminLayoutRoutes: Routes = [
     // { path: 'maps', component: MapsComponent },
     // { path: 'notifications', component: NotificationsComponent },
     // { path: 'upgrade', component: UpgradeComponent },
-    { path: 'add-user', component: AddUserComponent, canActivate:[RoleGuard], data: { roles: [Role.Admin]} },
-    { path: 'update-user', component: UpdateUserComponent, canActivate:[RoleGuard], data: { roles: [Role.Admin]} },
-    { path: 'view-user', component: ViewUserComponent, canActivate:[RoleGuard], data: { roles: [Role.Admin]} },
-    { path: 'add-riders', component: AddRidersComponent, canActivate:[RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}},
-    { path: 'view-riders', component: ViewRidersComponent, canActivate:[RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}},
-    { path: 'update-riders', component: UpdateRidersComponent, canActivate:[RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}},
-    { path: 'add-orders', component: AddOrdersComponent, canActivate:[RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}},
-    { path: 'print-orders', component: PrintOrdersComponent, canActivate:[RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}}
+    { path: 'add-user', component: AddUserComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin]} },
+    { path: 'update-user', component: UpdateUserComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin]} },
+    { path: 'view-user', component: ViewUserComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin]} },
+    { path: 'add-riders', component: AddRidersComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}},
+    { path: 'view-riders', component: ViewRidersComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}},
+    { path: 'update-riders', component: UpdateRidersComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}},
+    { path: 'add-orders', component: AddOrdersComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}},
+    { path: 'print-orders', component: PrintOrdersComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}}
 ];
