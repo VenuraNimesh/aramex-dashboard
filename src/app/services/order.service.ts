@@ -53,6 +53,7 @@ export class OrderService {
 
   addOrders(order:Order, rider_id:string, orderDate:string){
     return new Promise<void>((resolve, reject) => {
+      console.log("ORdddd",orderDate)
       var docRef = this.firestore.collection('order-table').doc(order.orderID);
       let riderDocRef = this.firestore.collection('rider-table').doc(rider_id).collection('orders').doc(orderDate);
       
@@ -109,10 +110,75 @@ export class OrderService {
         reject(error);
       });
 
-     
     })
+  }
 
+  updateOrders(order: Order, previousRiderID: string, newRiderID: string, orderDate: string){
+    return new Promise<void>((resolve, reject) => {
+      let preRiderDocRef = this.firestore.collection('rider-table').doc(previousRiderID).collection('orders').doc(orderDate);
+      let newRiderDocRef = this.firestore.collection('rider-table').doc(newRiderID).collection('orders').doc(orderDate);
 
+      this.firestore.collection('order-table').doc(order.orderID)
+      .update(order)
+      .then(() => {
+        resolve();
+      }).catch((err) => {
+        console.log(err)
+        reject(order)
+      })
+
+      preRiderDocRef.get().toPromise().then(data => {
+        let ordersArr:any = [];
+
+        ordersArr = (data.data())['ordersArray'];
+        let index = ordersArr.findIndex(order.orderID);
+
+        if(index > -1)
+          ordersArr.splice(index, 1)
+
+        preRiderDocRef.update({['ordersArray']: ordersArr})
+          .then(() => {
+            resolve();
+          })
+          .catch((err) => {
+            reject(err)
+          })
+      })
+
+      newRiderDocRef.get().toPromise().then(function (doc) {
+        if (!(doc.exists)) {
+          let ordersArr:any = [];
+          ordersArr.push(order.orderID)
+          
+          newRiderDocRef.set({['ordersArray']: ordersArr})
+            .then(() => {
+              resolve();
+            })
+            .catch((err) => {
+              reject(err)
+            })
+        }
+        else {
+          let ordersArr:any = [];
+          newRiderDocRef.get().toPromise().then(data => {
+            ordersArr = (data.data())['ordersArray'];
+            ordersArr.push(order.orderID)
+            
+            newRiderDocRef.update({['ordersArray']: ordersArr})
+            .then(() => {
+              resolve();
+            })
+            .catch((err) => {
+              reject(err)
+            })
+
+          })
+        }
+
+      }).catch(function (error) {
+        reject(error);
+      });
+    })
   }
 
   getOrderByDate(startTime: any, endTime:any): Observable<any> {

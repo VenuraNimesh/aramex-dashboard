@@ -31,7 +31,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   addForm: FormGroup;
   submitted = false;
 
-  public displayedColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode'];
+  public displayedColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode', 'status'];
   public printingColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode'];
   dataSource: MatTableDataSource<Order>;
 

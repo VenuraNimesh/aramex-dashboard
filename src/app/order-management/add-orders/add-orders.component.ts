@@ -31,7 +31,7 @@ export class AddOrdersComponent implements OnInit {
         let rider = {} as Rider;
         rider = doc as Rider;
         let riderName = rider.firstName + ' ' + rider.lastName;
-        let riderID = rider.nic;
+        let riderID = rider.email;
 
         let riderDetails = {} as any;
         riderDetails.riderName = riderName;
@@ -73,8 +73,9 @@ export class AddOrdersComponent implements OnInit {
       return;
     }
 
-    let orderCreatedDate = new Date(Date.now());
-    const orderDate = orderCreatedDate.getDay() + "-" + orderCreatedDate.getMonth() + "-" + orderCreatedDate.getFullYear();
+    let orderCreatedDate = new Date(Date.now()).toLocaleString();
+    let orderDate = (orderCreatedDate.split(",")[0]).replace(/[/]/g, "-");
+    //const orderDate = orderCreatedDate.getDay() + "-" + orderCreatedDate.getMonth() + "-" + orderCreatedDate.getFullYear();
     console.log("orderDate",orderDate)
 
     let riderName = this.addForm.get('dt_rider').value;
@@ -91,7 +92,10 @@ export class AddOrdersComponent implements OnInit {
     order.address = this.addForm.get('dt_address').value;
     order.orderID = this.addForm.get('dt_orderID').value;
     order.rider = riderName;
+    order.riderID = rider_id;
     order.createdDate = Date.now();
+    order.updateDate = Date.now();
+    order.state = 0;
     console.log("Orders",order)
 
     if(this.isCod) {

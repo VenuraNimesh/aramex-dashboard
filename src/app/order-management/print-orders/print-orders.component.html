@@ -44,8 +44,8 @@
                         <mat-form-field class="full-width">
                             <mat-label>Riders</mat-label>
                             <mat-select formControlName="dt_name" class="form-control" (selectionChange)="selectChangeHandler($event.value)">
-                                <mat-option *ngFor="let name of ridersNameArr" [value]="name">
-                                    {{name}}
+                                <mat-option *ngFor="let rider of ridersNameArr" [value]="rider.riderName">
+                                    {{rider.riderName}}
                                 </mat-option>
                             </mat-select>
                         </mat-form-field>
@@ -98,11 +98,31 @@
                                                 </td>
                                             </ng-container>
 
+                                            <ng-container matColumnDef="status">
+                                                <th mat-header-cell *matHeaderCellDef> Status </th>
+                                                <td mat-cell *matCellDef="let element">
+                                                    <div [ngSwitch]="element.state">
+                                                        <div *ngSwitchCase="-1">
+                                                            Delivered
+                                                        </div>
+                                                        <div *ngSwitchCase="0">
+                                                            Processing
+                                                        </div>
+                                                        <div *ngSwitchCase="1">
+                                                            Attempt 1
+                                                        </div>
+                                                        <div *ngSwitchCase="2">
+                                                            Attempt 2
+                                                        </div>
+                                                        <div *ngSwitchCase="3">
+                                                            Attempt 3
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </ng-container>
 
                                             <ng-container matColumnDef="checkBox">
-
                                                 <th mat-header-cell *matHeaderCellDef> </th>
-                                                <!-- <div class="container" > -->
                                                 <td mat-cell *matCellDef="let element">
                                                     <div class="form-check checkx">
                                                         <label class="form-check-label">
@@ -113,12 +133,64 @@
                                                   </label>
                                                     </div>
                                                 </td>
-                                                <!-- </div> -->
                                             </ng-container>
 
+                                            <ng-container matColumnDef="edit">
+                                                <th mat-header-cell *matHeaderCellDef> </th>
+                                                <td mat-cell *matCellDef="let element">
+                                                    <button mat-raised-button type="button" matTooltip="Edit Rider" [matTooltipPosition]="'above'" class="btn btn-primary btn-link btn-sm btn-just-icon" (click)="triggerModal(modalData, element)">
+                                                            <i class="material-icons">edit</i>
+                                                        </button>
+                                                </td>
+                                            </ng-container>
 
                                             <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
                                             <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                                            <ng-template #modalData let-modal>
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title" id="modal-basic-title">Update</h4>
+                                                    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+                                                            <span aria-hidden="true">×</span>
+                                                        </button>
+                                                </div>
+                                                <form class="update-form" [formGroup]="updateForm" (ngSubmit)="updateOrder()">
+
+                                                    <mat-form-field class="col-md-12">
+                                                        <mat-label>Riders*</mat-label>
+                                                        <mat-select formControlName="dt_rider" class="form-control" (selectionChange)="selectChangeHandler($event.value)" [ngClass]="{ 'is-invalid': submitted && g.dt_rider.errors }">
+                                                            <mat-option *ngFor="let rider of ridersNameArr" [value]="rider.riderName">
+                                                                {{rider.riderName}}
+                                                            </mat-option>
+                                                        </mat-select>
+                                                    </mat-form-field>
+                                                    <div *ngIf="submitted && !!g.dt_rider.errors" class="invalid-feedback">
+                                                        <div *ngIf="!!g.dt_rider.errors.required " style="color: red">Rider is required
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <mat-form-field class="full-width">
+                                                            <mat-label>Address*</mat-label>
+                                                            <input matInput placeholder="Address" formControlName="dt_address" class="form-control" [ngClass]="{ 'is-invalid': submitted && g.dt_address.errors }">
+                                                        </mat-form-field>
+                                                        <div *ngIf="submitted && !!g.dt_address.errors" class="invalid-feedback">
+                                                            <div *ngIf="!!g.dt_address.errors.required" style="color: red">Address is required
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <div class="row justify-content-center align-items-center">
+                                                            <div class="col-md-12">
+                                                                <button mat-raised-button color="primary" type="submit" class="btn btn-success">Update Order
+                                                                        </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </form>
+                                            </ng-template>
                                         </table>
                                     </div>
 

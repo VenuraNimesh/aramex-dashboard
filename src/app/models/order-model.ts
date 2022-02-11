@@ -4,6 +4,9 @@ export interface Order {
     orderID: string;
     codAmount: number;
     rider: string;
+    riderID: string;
     createdDate: any;
+    updateDate: any;
     qrCode: string;
+    state: number;
 }
