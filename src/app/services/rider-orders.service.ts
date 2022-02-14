@@ -15,22 +15,18 @@ export class RiderOrdersService {
   constructor(private http: HttpClient, private firestore: AngularFirestore) {
     this.firestore.collection('rider-table').doc('venolishehara@gmail.com').collection('orders').doc('4-1-2022')
       .snapshotChanges()
-      .subscribe(async doc => {
+      .subscribe(doc => {
         this.ordersArr = [];
         let orderIDArray = doc.payload.data() as any;
-        console.log("orderIDArray",orderIDArray)
-        
-        await orderIDArray['ordersArray'].forEach(async orderDocID => {
+       
+        orderIDArray['ordersArray'].forEach(async orderDocID => {
           console.log('docID',orderDocID);
-          await this.firestore.collection('order-table').doc(orderDocID).snapshotChanges().subscribe(doc => {
-            
-            let orderDoc = doc.payload.data() as Order;
-            console.log("orderDoc",orderDoc)
+          await this.firestore.collection('order-table').doc(orderDocID).get().toPromise().then(doc => {
+            let orderDoc = doc.data() as Order;
             this.ordersArr.push(orderDoc);
           })
-        });
-        
-        this.ordersArr$.next(this.ordersArr);
+          this.ordersArr$.next(this.ordersArr);
+        })
       })
   }
 

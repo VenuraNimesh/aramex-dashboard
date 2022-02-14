@@ -46,10 +46,10 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
     ) {
         this.riderOrderService.getAllRiderOrders().subscribe(async orderData => {
             this.ordersArr = await orderData as Array<Order>;
-            console.log("Orders",this.ordersArr)
             this.orderCount = this.ordersArr.length;
             this.dataSource = new MatTableDataSource(this.ordersArr);
         })
+
         // const docref = this.firestore.collection('rider-table').doc( 'venolishehara@gmail.com' + '/orders/' + '4-1-2022');
         // docref.get().toPromise().then((snap) => {
         //     const data = snap.data();
