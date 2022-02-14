@@ -29,6 +29,7 @@ export class LoginComponent implements OnInit {
   login(): void {
     this.authService.login(this.email, this.password)
       .then((res) => {
+
         this.router.navigate(['/dashboard']);
         this.snackBar.open('Login Successful', 'Undo', {
           duration: 3000

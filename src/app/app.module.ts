@@ -41,6 +41,7 @@ import { AngularFireFunctions, AngularFireFunctionsModule } from '@angular/fire/
 import { MaterialDesignFrameworkModule } from 'angular6-json-schema-form';
 import { Bootstrap4FrameworkModule } from 'angular6-json-schema-form';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { DashboardRiderComponent } from './dashboard-rider/dashboard-rider.component';
 
 @NgModule({
   imports: [
@@ -70,7 +71,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     AppComponent,
     AdminLayoutComponent,
     LoginComponent,
-    ForgetpasswordComponent
+    ForgetpasswordComponent,
   ],
   providers: [AngularFireFunctions],
   bootstrap: [AppComponent],
@@ -82,7 +83,7 @@ export class AppModule {
     private router: Router) {
 
     authService.isLoggedIn.subscribe(state => {
-      console.log("state",state);
+      console.log('state', state);
       if (state === false) {
         this.router.navigate(['login']);
       } else if (state === true) {

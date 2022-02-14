@@ -52,7 +52,6 @@ export class DashboardComponent implements AfterViewInit, OnInit {
       this.ordersArr = orderData as Array<Order>;
       console.log("Orders",this.ordersArr)
       this.orderCount = this.ordersArr.length;
-
       this.dataSource = new MatTableDataSource(this.ordersArr);
       this.dataSource.paginator = this.paginator;
     })

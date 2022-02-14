@@ -28,6 +28,7 @@ export class AddRidersComponent implements OnInit {
     this.addForm = this.formBuilder.group({
       dt_fname: ['', Validators.required],
       dt_lname: ['', Validators.required],
+      dt_email: ['', Validators.required],
       dt_nic: ['', Validators.required],
       dt_address: ['', Validators.required],
       dt_branch: [''],
@@ -40,26 +41,28 @@ export class AddRidersComponent implements OnInit {
   get f() { return this.addForm.controls; }
 
   createRider() {
-   
     this.submitted = true;
 
     if (this.addForm.invalid) {
       return;
     }
 
-   
-    let rider = {} as Rider;
+
+    const rider = {} as Rider;
     rider.firstName = this.addForm.get('dt_fname').value;
     rider.lastName = this.addForm.get('dt_lname').value;
+    rider.email = this.addForm.get('dt_email').value;
     rider.nic = this.addForm.get('dt_nic').value;
     rider.address = this.addForm.get('dt_address').value;
     rider.branch = this.addForm.get('dt_branch').value;
     rider.contactNo = this.addForm.get('dt_number').value;
     rider.vehicleType = this.addForm.get('dt_vtype').value;
     rider.vehicleNumber = this.addForm.get('dt_vnumber').value;
-    
+    rider.role = 'rider';
+    rider.isActive = true;
 
-    this.riderService.addRiders(rider).then(()=> {
+
+    this.riderService.addRiders(rider).then(() => {
       this.snackBar.open('Rider Added', 'Undo', {
         duration: 3000
       });
@@ -72,5 +75,5 @@ export class AddRidersComponent implements OnInit {
         duration: 3000
       });
     })
-  }  
+  }
 }
