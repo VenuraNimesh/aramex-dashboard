@@ -1,4 +1,5 @@
-.popover, .tooltip-inner {
+.popover,
+.tooltip-inner {
     line-height: 1.5em;
     background: $white-color;
     border: none;
@@ -7,21 +8,22 @@
     color: $popover-color;
 }
 
+.cdk-global-overlay-wrapper,
+.cdk-overlay-container {
+    z-index: 99999 !important;
+}
 
-.popover{
+.popover {
     padding: 0;
     @include shadow-16dp();
-
     &.left,
     &.right,
     &.top,
-    &.bottom{
-        > .arrow{
+    &.bottom {
+        >.arrow {
             border: none;
         }
     }
-
-
     &.bs-popover-top,
     &.bs-popover-auto[x-placement^="top"],
     &.bs-popover-bottom,
@@ -29,15 +31,14 @@
     &.bs-popover-right,
     &.bs-popover-auto[x-placement^="right"],
     &.bs-popover-left,
-    &.bs-popover-auto[x-placement^="left"]{
-        & .arrow::before{
+    &.bs-popover-auto[x-placement^="left"] {
+        & .arrow::before {
             border: 0;
         }
     }
-
 }
 
-.popover-header{
+.popover-header {
     background-color: $white-color;
     border: none;
     padding: 15px 15px 5px;
@@ -46,7 +47,7 @@
     color: $popover-color;
 }
 
-.popover-body{
+.popover-body {
     padding: 10px 15px 15px;
     line-height: 1.4;
     color: $popover-color;

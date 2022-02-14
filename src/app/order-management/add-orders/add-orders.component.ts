@@ -31,7 +31,13 @@ export class AddOrdersComponent implements OnInit {
         let rider = {} as Rider;
         rider = doc as Rider;
         let riderName = rider.firstName + ' ' + rider.lastName;
-        this.ridersNameArr.push(riderName);
+        let riderID = rider.email;
+
+        let riderDetails = {} as any;
+        riderDetails.riderName = riderName;
+        riderDetails.riderID = riderID;
+
+        this.ridersNameArr.push(riderDetails);
       });
       console.log("Rider",this.ridersNameArr)
     })
@@ -67,12 +73,29 @@ export class AddOrdersComponent implements OnInit {
       return;
     }
 
+    let orderCreatedDate = new Date(Date.now()).toLocaleString();
+    let orderDate = (orderCreatedDate.split(",")[0]).replace(/[/]/g, "-");
+    //const orderDate = orderCreatedDate.getDay() + "-" + orderCreatedDate.getMonth() + "-" + orderCreatedDate.getFullYear();
+    console.log("orderDate",orderDate)
+
+    let riderName = this.addForm.get('dt_rider').value;
+    let rider_id: string;
+    this.ridersNameArr.forEach((riderData:any) => {
+      if(riderData.riderName == riderName)
+        rider_id = riderData.riderID;
+    })
+
+    console.log("rider_id",rider_id);
+
     let order = {} as Order;
     order.customerName = this.addForm.get('dt_name').value;
     order.address = this.addForm.get('dt_address').value;
     order.orderID = this.addForm.get('dt_orderID').value;
-    order.rider = this.addForm.get('dt_rider').value;
+    order.rider = riderName;
+    order.riderID = rider_id;
     order.createdDate = Date.now();
+    order.updateDate = Date.now();
+    order.state = 0;
     console.log("Orders",order)
 
     if(this.isCod) {
@@ -84,7 +107,7 @@ export class AddOrdersComponent implements OnInit {
           let qrDoc = qrData as any;
           order.qrCode = qrDoc.data.qrDataString;
          
-          this.orderService.addOrders(order).then(() => {
+          this.orderService.addOrders(order, rider_id, orderDate).then(() => {
             this.snackBar.open('Order Added', 'Undo', {
               duration: 3000
             });
@@ -99,8 +122,7 @@ export class AddOrdersComponent implements OnInit {
       })
     }
     else {
-      console.log("dataaaaa")
-      this.orderService.addOrders(order).then(() => {
+      this.orderService.addOrders(order, rider_id, orderDate).then(() => {
         this.snackBar.open('Order Added', 'Undo', {
           duration: 3000
         });

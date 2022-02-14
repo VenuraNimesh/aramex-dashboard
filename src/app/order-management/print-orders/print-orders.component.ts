@@ -14,6 +14,7 @@ import html2canvas from 'html2canvas';
 import autoTable, { Cell, CellHookData } from 'jspdf-autotable'
 
 
+
 @Component({
   selector: 'app-print-orders',
   templateUrl: './print-orders.component.html',
@@ -30,11 +31,16 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
   printingOrdersArr: Array<Order> = [];
   ordersView: Array<any> = [];
   filteredOrdersArr: Array<Order> = [];
+  updateOrderID: any;
+  previousRiderID: string;
+  newRiderID: string;
+  orderDate: string;
 
   addForm: FormGroup;
+  updateForm: FormGroup;
   submitted = false;
 
-  public displayedColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode', 'checkBox'];
+  public displayedColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode', 'status', 'checkBox', 'edit'];
   public printingColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode'];
   dataSource: MatTableDataSource<Order>;
 
@@ -74,10 +80,18 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
         let rider = {} as Rider;
         rider = doc as Rider;
         let riderName = rider.firstName + ' ' + rider.lastName;
-        this.ridersNameArr.push(riderName);
-        this.riderCount = this.ridersNameArr.length
+        let riderID = rider.email;
+
+        let riderDetails = {} as any;
+        riderDetails.riderName = riderName;
+        riderDetails.riderID = riderID;
+
+        this.ridersNameArr.push(riderDetails);
       });
-      this.ridersNameArr.push("All")
+      this.riderCount = this.ridersNameArr.length
+      // let riderDetails = {} as any;
+      // riderDetails.riderName = "ALL"
+      // this.ridersNameArr.push(riderDetails)
       console.log("Rider",this.ridersNameArr)
     })
 
@@ -92,8 +106,26 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
     this.dataSource = new MatTableDataSource(this.ordersArr);
     this.dataSource.paginator = this.paginator;
   }
+
+  ngOnInit() {
+    this.addForm = this.formBuilder.group({
+      startPicker1: [''],
+      endPicker1: ['']
+    });
+
+    this.updateForm = this.formBuilder.group({
+      dt_rider: ['', Validators.required],
+      dt_address: ['', Validators.required]
+    });
+
+    // this.updateForm = new FormGroup({
+    //   dt_rider: new FormControl(),
+    //   dt_address: new FormControl()
+    // })
+  }
   
   get f() { return this.addForm.controls; }
+  get g() { return this.updateForm.controls; }
 
   filterByDate(){
     this.submitted = true;
@@ -119,6 +151,11 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
   }
 
   selectChangeHandler(event) {
+    this.ridersNameArr.forEach((riderData:any) => {
+      if(riderData.riderName == event)
+        this.newRiderID = riderData.riderID;
+    })
+    
     if(this.filteredOrdersArr.length != 0){
       if (event == "All") {
         this.dataSource = new MatTableDataSource(this.filteredOrdersArr);
@@ -166,6 +203,62 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
       }
     }
     console.log("Array",this.printingOrdersArr)
+  }
+
+  triggerModal(content: any, element:Order) {
+    console.log("eleme",element)
+    this.previousRiderID =  element.riderID;
+    let orderCreatedDate = new Date(element.createdDate).toLocaleString();
+    this.orderDate = (orderCreatedDate.split(",")[0]).replace(/[/]/g, "-");
+
+    this.updateOrderID = element.orderID;
+
+    this.updateForm.get('dt_address').setValue(element.address);
+    this.updateForm.get('dt_rider').setValue(element.rider);
+    
+    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then((res) => {
+      this.closeModal = `Closed with: ${res}`;
+    }, (res) => {
+      this.closeModal = `Dismissed ${this.getDismissReason(res)}`;
+    });
+  }
+
+  private getDismissReason(reason: any): string {
+    if (reason === ModalDismissReasons.ESC) {
+      return 'by pressing ESC';
+    } else if (reason === ModalDismissReasons.BACKDROP_CLICK) {
+      return 'by clicking on a backdrop';
+    } else {
+      return `with: ${reason}`;
+    }
+  }
+
+  updateOrder(){
+    this.submitted = true;
+   
+    if (this.updateForm.invalid) {
+      return;
+    }
+
+    let order = {} as Order;
+    order.orderID = this.updateOrderID;
+    order.rider = this.updateForm.get('dt_rider').value;
+    order.riderID = this.newRiderID;
+    order.address = this.updateForm.get('dt_address').value;
+
+    console.log("ordesChange",order)
+   
+    this.orderService.updateOrders(order, this.previousRiderID, this.newRiderID, this.orderDate).then(()=>{
+      this.snackBar.open('Order Updated', 'Undo', {
+        duration: 3000
+      });
+    })
+    .catch(err => {
+      console.log(err)
+      this.snackBar.open('Order Not Updated', 'Undo', {
+        duration: 3000
+      });
+    })
   }
 
   printOrders(){
@@ -319,12 +412,5 @@ doc.save('table.pdf');
 // }
 
   
-
-  ngOnInit() {
-    this.addForm = this.formBuilder.group({
-      startPicker1: [''],
-      endPicker1: ['']
-    });
-  }
 
 }
