@@ -178,6 +178,7 @@ export class AuthService {
   logout() {
     this.loggedIn.next(false);
     this.router.navigate(['/login']);
+    localStorage.clear();
     this.afAuth.auth.signOut()
       .then(response => {
         this.snackBar.open('Signed Out', 'Undo', {
