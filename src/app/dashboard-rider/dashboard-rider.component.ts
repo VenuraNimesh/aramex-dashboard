@@ -12,6 +12,7 @@ import { ModalDismissReasons, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Rider } from 'app/models/rider-model';
 import {BehaviorSubject} from 'rxjs/BehaviorSubject';
 import {AngularFirestore} from '@angular/fire/firestore';
+import { RiderOrdersService } from 'app/services/rider-orders.service';
 
 @Component({
     selector: 'app-dashboard',
@@ -39,35 +40,44 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
 
     constructor(private firestore: AngularFirestore,
                 private formBuilder: FormBuilder,
+                private modalService: NgbModal,
+                private orderService: OrderService,
+                private riderOrderService: RiderOrdersService
     ) {
-        const docref = this.firestore.collection('rider-table').doc( 'venolishehara@gmail.com' + '/orders/' + '4-1-2022');
-        docref.get().toPromise().then((snap) => {
-            const data = snap.data();
-            console.log('data');
-            console.log(data);
-            data['ordersArray'].forEach(docID => {
-                console.log('docID');
-                console.log(docID);
-                this.firestore.collection('order-table' ).doc(docID).get().toPromise().then((ordersnap) => {
-                    console.log('ordersnap');
-                    console.log(ordersnap.data());
-                    let order = {} as Order;
-                    order = ordersnap.data() as Order;
-                    console.log('order');
-                    console.log(order);
-                    this.ordersArr.push(order);
-                });
-            });
-        }).then(() => {
-            this.dataSource = new MatTableDataSource(this.ordersArr);
+        this.riderOrderService.getAllRiderOrders().subscribe(async orderData => {
+            this.ordersArr = await orderData as Array<Order>;
+            console.log("Orders",this.ordersArr)
             this.orderCount = this.ordersArr.length;
+            this.dataSource = new MatTableDataSource(this.ordersArr);
+        })
+        // const docref = this.firestore.collection('rider-table').doc( 'venolishehara@gmail.com' + '/orders/' + '4-1-2022');
+        // docref.get().toPromise().then((snap) => {
+        //     const data = snap.data();
+        //     console.log('data');
+        //     console.log(data);
+        //     data['ordersArray'].forEach(docID => {
+        //         console.log('docID');
+        //         console.log(docID);
+        //         this.firestore.collection('order-table' ).doc(docID).get().toPromise().then((ordersnap) => {
+        //             console.log('ordersnap');
+        //             console.log(ordersnap.data());
+        //             let order = {} as Order;
+        //             order = ordersnap.data() as Order;
+        //             console.log('order');
+        //             console.log(order);
+        //             this.ordersArr.push(order);
+        //         });
+        //     });
+        // }).then(() => {
+        //     this.dataSource = new MatTableDataSource(this.ordersArr);
+        //     this.orderCount = this.ordersArr.length;
 
-        }).catch((err) => {
-            console.error(err)
-        });
+        // }).catch((err) => {
+        //     console.error(err)
+        // });
 
 
-            }
+        }
 
     // constructor(
     //     private orderService: OrderService,
