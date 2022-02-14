@@ -9,6 +9,7 @@ export class RoleGuardService implements CanActivate {
  // role: boolean = false;
   role: String;
 
+
   constructor(
     public router: Router,
     public authService: AuthService

@@ -44,6 +44,8 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
                 private orderService: OrderService,
                 private riderOrderService: RiderOrdersService
     ) {
+        console.log("kkkkkkkkkkkkk")
+        console.log(localStorage.getItem("userId"))
         this.riderOrderService.getAllRiderOrders().subscribe(async orderData => {
             this.ordersArr = await orderData as Array<Order>;
             this.orderCount = this.ordersArr.length;
