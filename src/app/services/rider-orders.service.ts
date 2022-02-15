@@ -13,16 +13,22 @@ export class RiderOrdersService {
   private ordersArr$ = new BehaviorSubject(this.ordersArr);
 
   constructor(private http: HttpClient, private firestore: AngularFirestore) {
-    this.firestore.collection('rider-table').doc('venolishehara@gmail.com').collection('orders').doc('4-1-2022')
+    let userId = localStorage.getItem('userId');
+    console.log("UserID",userId)
+    let todayDate = new Date(Date.now()).toLocaleString();
+    let orderDate = (todayDate.split(",")[0]).replace(/[/]/g, "-");
+    console.log("orderDate",orderDate)
+
+    this.firestore.collection('rider-table').doc(userId).collection('orders').doc(orderDate)
       .snapshotChanges()
       .subscribe(doc => {
         this.ordersArr = [];
-        let orderIDArray = doc.payload.data() as any;
-       
+        const orderIDArray = doc.payload.data() as any;
+
         orderIDArray['ordersArray'].forEach(async orderDocID => {
-          console.log('docID',orderDocID);
+          console.log('docID', orderDocID);
           await this.firestore.collection('order-table').doc(orderDocID).get().toPromise().then(doc => {
-            let orderDoc = doc.data() as Order;
+            const orderDoc = doc.data() as Order;
             this.ordersArr.push(orderDoc);
           })
           this.ordersArr$.next(this.ordersArr);

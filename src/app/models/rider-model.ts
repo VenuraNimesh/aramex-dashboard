@@ -1,3 +1,5 @@
+import { Role } from './role';
+
 export interface Rider {
     // id: string;
     firstName: string;

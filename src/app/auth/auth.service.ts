@@ -126,7 +126,7 @@ export class AuthService {
                           } else {
                               let rider = {} as Rider;
                               rider = rdoc.data() as Rider;
-                              console.log("rider");
+                              console.log('rider');
                               console.log(rdoc.data());
                               console.log(rider);
                               // user.role = 'rider';
@@ -134,6 +134,9 @@ export class AuthService {
                               if (rider.isActive == true) {
                                   this.loggedIn.next(true);
                                   resolve();
+                                  this.role.next(rider.role);
+                                  localStorage.setItem('userId', rider.email);
+                                  this.router.navigate(['/dashboard-rider']);
                                   return rider;
                               } else {
                                   this.loggedIn.next(false);
@@ -150,6 +153,8 @@ export class AuthService {
                 if (user.isActive == true) {
                   this.loggedIn.next(true);
                   resolve();
+                    this.role.next(user.role);
+                    this.router.navigate(['/dashboard']);
                     return user;
                 } else {
                   this.loggedIn.next(false);
@@ -173,6 +178,7 @@ export class AuthService {
   logout() {
     this.loggedIn.next(false);
     this.router.navigate(['/login']);
+    localStorage.clear();
     this.afAuth.auth.signOut()
       .then(response => {
         this.snackBar.open('Signed Out', 'Undo', {
