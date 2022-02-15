@@ -4,6 +4,8 @@ import { Observable, BehaviorSubject } from 'rxjs';
 import { Rider } from '../models/rider-model';
 import {promise} from 'selenium-webdriver';
 import {AngularFireAuth} from '@angular/fire/auth';
+import {environment} from '../../environments/environment';
+import * as Firebase from 'firebase';
 
 @Injectable({
   providedIn: 'root'
@@ -32,33 +34,63 @@ export class RiderService {
   }
 
   addRiders(rider: Rider) {
+      let secondaryApp;
     return new Promise<void>((resolve, reject) => {
-        this.afAuth.auth
-            .createUserWithEmailAndPassword(rider.email, "rider123")
-            .then(res => {
-      const docRef = this.firestore.collection('rider-table').doc(rider.email);
+        secondaryApp = Firebase.initializeApp(environment.firebaseConfig, 'secondary');
 
-      docRef.get().toPromise().then(function (doc) {
-        if (!(doc.exists)) {
-          docRef.set(rider)
-            .then(() => {
-              resolve();
-            })
-            .catch((err) => {
-              reject(err)
-            })
-        }
-        else {
-          reject();
-        }
+        secondaryApp.auth().createUserWithEmailAndPassword(rider.email, "rider123").then((res) => {
+            console.log(res.user.uid);
+            const docRef = this.firestore.collection('rider-table').doc(rider.email);
 
-      }).catch(function (error) {
-        reject(error);
-      });
-            })
-            .catch((err) => {
-                reject();
-            })
+            docRef.get().toPromise().then(function (doc) {
+                if (!(doc.exists)) {
+                    docRef.set(rider)
+                        .then(() => {
+                            resolve();
+                        })
+                        .catch((err) => {
+                            reject(err)
+                        })
+                }
+                else {
+                    reject();
+                }
+
+            }).catch(function (error) {
+                reject(error);
+            });
+        })
+        //     .then(secondaryApp.auth().signOut()
+        // )
+        //     .then(secondaryApp.delete()
+        //     )
+
+      //   this.afAuth.auth
+      //       .createUserWithEmailAndPassword(rider.email, "rider123")
+      //       .then(res => {
+      // const docRef = this.firestore.collection('rider-table').doc(rider.email);
+      //
+      // docRef.get().toPromise().then(function (doc) {
+      //   if (!(doc.exists)) {
+      //     docRef.set(rider)
+      //       .then(() => {
+      //         resolve();
+      //       })
+      //       .catch((err) => {
+      //         reject(err)
+      //       })
+      //   }
+      //   else {
+      //     reject();
+      //   }
+      //
+      // }).catch(function (error) {
+      //   reject(error);
+      // });
+      //       })
+      //       .catch((err) => {
+      //           reject();
+      //       })
     })
   }
 

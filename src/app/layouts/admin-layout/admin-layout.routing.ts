@@ -22,7 +22,9 @@ import {DashboardRiderComponent} from '../../dashboard-rider/dashboard-rider.com
 
 export const AdminLayoutRoutes: Routes = [
     { path: '', redirectTo: 'dashboard' },
-    { path: 'dashboard', component: DashboardComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin]}},
+    { path: 'dashboard', component: DashboardComponent,
+        // canActivate: [RoleGuard], data: { roles: [Role.Admin]}
+        },
     { path: 'dashboard-rider', component: DashboardRiderComponent},
     // { path: 'user-profile', component: UserProfileComponent },
     // { path: 'table-list', component: TableListComponent },
