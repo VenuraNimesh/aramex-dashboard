@@ -9,6 +9,10 @@ import { User } from './../models/user-model';
 import { Role } from './../models/role';
 import {Rider} from '../models/rider-model';
 
+import {environment} from '../../environments/environment';
+import {AngularFireModule} from '@angular/fire';
+import * as Firebase from 'firebase';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -84,29 +88,59 @@ export class AuthService {
   }
 
   createNewStaffUser(user: User, email, password) {
-    return new Promise<void>((resolve, reject) => {
-      this.afAuth.auth
-        .createUserWithEmailAndPassword(email, password)
-        .then(res => {
-          this.firestore.collection('staff-users').doc(email).set({
-            email: user.email,
-            firstName: user.firstName,
-            lastName: user.lastName,
-            uid: res.user.uid,
-            isActive: true,
-            role: user.role
-          })
-            .then(() => {
-              resolve();
+    return new Promise((resolve, reject) => {
+        let  secondaryApp;
+        if (Firebase.apps.length === 1) {
+            secondaryApp = Firebase.initializeApp(environment.firebaseConfig, 'secondary');
+        } else if (Firebase.apps.length === 2) {
+            secondaryApp = Firebase.apps[1];
+        }
+
+        secondaryApp.auth().createUserWithEmailAndPassword(email, password).then((userCredential) => {
+            console.log(userCredential.user.uid);
+            this.firestore.collection('staff-users').doc(email).set({
+                email: user.email,
+                firstName: user.firstName,
+                lastName: user.lastName,
+                uid: userCredential.user.uid,
+                isActive: true,
+                role: user.role
             })
-            .catch((err) => {
-              // handle the errror
-              console.log('Err', err)
-            })
+                .then(() => {
+                    resolve();
+                })
+                .catch((err) => {
+                    // handle the errror
+                    console.log('Err', err)
+                })
         })
-        .catch((err) => {
-          reject();
-        })
+        //     .then(secondaryApp.auth().signOut()
+        // )
+        //     .then(secondaryApp.delete()
+        //     )
+
+      // this.afAuth.auth
+      //   .createUserWithEmailAndPassword(email, password)
+      //   .then(res => {
+      //     this.firestore.collection('staff-users').doc(email).set({
+      //       email: user.email,
+      //       firstName: user.firstName,
+      //       lastName: user.lastName,
+      //       uid: res.user.uid,
+      //       isActive: true,
+      //       role: user.role
+      //     })
+      //       .then(() => {
+      //         resolve();
+      //       })
+      //       .catch((err) => {
+      //         // handle the errror
+      //         console.log('Err', err)
+      //       })
+      //   })
+      //   .catch((err) => {
+      //     reject();
+      //   })
     })
   }
 
