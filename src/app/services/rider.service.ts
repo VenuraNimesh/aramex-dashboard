@@ -34,9 +34,14 @@ export class RiderService {
   }
 
   addRiders(rider: Rider) {
-      let secondaryApp;
+
     return new Promise<void>((resolve, reject) => {
-        secondaryApp = Firebase.initializeApp(environment.firebaseConfig, 'secondary');
+        let  secondaryApp;
+        if (Firebase.apps.length === 1) {
+            secondaryApp = Firebase.initializeApp(environment.firebaseConfig, 'secondary');
+        } else if (Firebase.apps.length === 2) {
+            secondaryApp = Firebase.apps[1];
+        }
 
         secondaryApp.auth().createUserWithEmailAndPassword(rider.email, "rider123").then((res) => {
             console.log(res.user.uid);

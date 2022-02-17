@@ -21,7 +21,7 @@ import { PrintOrdersComponent } from 'app/order-management/print-orders/print-or
 import {DashboardRiderComponent} from '../../dashboard-rider/dashboard-rider.component';
 
 export const AdminLayoutRoutes: Routes = [
-    { path: '', redirectTo: 'dashboard' },
+    { path: '', redirectTo: 'login' },
     { path: 'dashboard', component: DashboardComponent,
         // canActivate: [RoleGuard], data: { roles: [Role.Admin]}
         },

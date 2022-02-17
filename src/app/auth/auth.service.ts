@@ -88,9 +88,13 @@ export class AuthService {
   }
 
   createNewStaffUser(user: User, email, password) {
-      let secondaryApp;
     return new Promise((resolve, reject) => {
-         secondaryApp = Firebase.initializeApp(environment.firebaseConfig, 'secondary');
+        let  secondaryApp;
+        if (Firebase.apps.length === 1) {
+            secondaryApp = Firebase.initializeApp(environment.firebaseConfig, 'secondary');
+        } else if (Firebase.apps.length === 2) {
+            secondaryApp = Firebase.apps[1];
+        }
 
         secondaryApp.auth().createUserWithEmailAndPassword(email, password).then((userCredential) => {
             console.log(userCredential.user.uid);
