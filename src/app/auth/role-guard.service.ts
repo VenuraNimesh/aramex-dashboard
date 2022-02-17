@@ -22,7 +22,7 @@ export class RoleGuardService implements CanActivate {
   canActivate(route: ActivatedRouteSnapshot): boolean {
     console.log("role",this.role)
     //REmove this
-    this.role = 'admin'
+    //this.role = 'admin'
     if (this.role) {
       if(route.data.roles && route.data.roles.indexOf(this.role) === -1){
         return false;
