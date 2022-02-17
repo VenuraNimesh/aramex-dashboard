@@ -11,15 +11,40 @@ import { BehaviorSubject, Observable } from 'rxjs';
 export class RiderOrdersService {
   ordersArr: Array<any> = [];
   private ordersArr$ = new BehaviorSubject(this.ordersArr);
+  subscription: any
 
   constructor(private http: HttpClient, private firestore: AngularFirestore) {
+    // let userId = localStorage.getItem('userId');
+    // console.log("UserID",userId)
+    // let todayDate = new Date(Date.now()).toLocaleString();
+    // let orderDate = (todayDate.split(",")[0]).replace(/[/]/g, "-");
+    // console.log("orderDate",orderDate)
+
+    // this.subscription = this.firestore.collection('rider-table').doc(userId).collection('orders').doc(orderDate)
+    //   .snapshotChanges()
+    //   .subscribe(doc => {
+    //     this.ordersArr = [];
+    //     const orderIDArray = doc.payload.data() as any;
+
+    //     orderIDArray['ordersArray'].forEach(async orderDocID => {
+    //       console.log('docID', orderDocID);
+    //       await this.firestore.collection('order-table').doc(orderDocID).get().toPromise().then(doc => {
+    //         const orderDoc = doc.data() as Order;
+    //         this.ordersArr.push(orderDoc);
+    //       })
+    //       this.ordersArr$.next(this.ordersArr);
+    //     })
+    //   })
+  }
+
+  private orderData():void {
     let userId = localStorage.getItem('userId');
     console.log("UserID",userId)
     let todayDate = new Date(Date.now()).toLocaleString();
     let orderDate = (todayDate.split(",")[0]).replace(/[/]/g, "-");
     console.log("orderDate",orderDate)
 
-    this.firestore.collection('rider-table').doc(userId).collection('orders').doc(orderDate)
+    this.subscription = this.firestore.collection('rider-table').doc(userId).collection('orders').doc(orderDate)
       .snapshotChanges()
       .subscribe(doc => {
         this.ordersArr = [];
@@ -37,6 +62,8 @@ export class RiderOrdersService {
   }
 
   getAllRiderOrders(): Observable<any> {
+    this.orderData();
     return this.ordersArr$.asObservable();
   }
+
 }

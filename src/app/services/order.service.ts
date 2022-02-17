@@ -30,7 +30,7 @@ export class OrderService {
           const month = (date.getMonth() + 1).toString();
           const day = date.getDate().toString();
 
-          const createdDate = day + '/' + month + '/' + year;
+          const createdDate = month + '/' + day + '/' + year;
           orderDoc.createdDate = createdDate;
           this.ordersArr.push(orderDoc);
         })
@@ -128,10 +128,12 @@ export class OrderService {
       })
 
       preRiderDocRef.get().toPromise().then(data => {
-        let ordersArr:any = [];
+        let ordersArr:any;
 
         ordersArr = (data.data())['ordersArray'];
-        let index = ordersArr.findIndex(order.orderID);
+        console.log("ordersArr",ordersArr)
+        let index = ordersArr.indexOf(order.orderID);
+        console.log("index",index)
 
         if(index > -1)
           ordersArr.splice(index, 1)
@@ -197,7 +199,7 @@ export class OrderService {
           const month = (date.getMonth() + 1).toString();
           const day = date.getDate().toString();
 
-          const createdDate = day + '/' + month + '/' + year;
+          const createdDate = month + '/' + day + '/' + year;
           filteredOrderDoc.createdDate = createdDate;
           this.filteredOrdersArr.push(filteredOrderDoc);
         })
@@ -224,7 +226,7 @@ export class OrderService {
             const month = (date.getMonth() + 1).toString();
             const day = date.getDate().toString();
 
-            const createdDate = day + '/' + month + '/' + year;
+            const createdDate = month + '/' + day + '/' + year;
             todayOrderDoc.createdDate = createdDate;
             this.todayOrdersArr.push(todayOrderDoc);
         })

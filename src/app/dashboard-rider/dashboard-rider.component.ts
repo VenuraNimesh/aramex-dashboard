@@ -26,6 +26,7 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
     ordersArr: Array<Order> = [];
     printingOrdersArr: Array<Order> = [];
     filteredOrdersArr: Array<Order> = [];
+    subscription:any;
 
     addForm: FormGroup;
     submitted = false;
@@ -44,9 +45,8 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
                 private orderService: OrderService,
                 private riderOrderService: RiderOrdersService
     ) {
-        console.log("kkkkkkkkkkkkk")
-        console.log(localStorage.getItem("userId"))
-        this.riderOrderService.getAllRiderOrders().subscribe(async orderData => {
+        console.log("user",localStorage.getItem("userId"))
+        this.subscription = this.riderOrderService.getAllRiderOrders().subscribe(async orderData => {
             this.ordersArr = await orderData as Array<Order>;
             this.orderCount = this.ordersArr.length;
             this.dataSource = new MatTableDataSource(this.ordersArr);
@@ -112,6 +112,13 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
         console.log('orderCount');
         console.log(this.orderCount);
     }
+
+    // ngOnDestroy() {
+    //     if (this.subscription) {
+    //         console.log("destroy2")
+    //         this.subscription.unsubscribe();
+    //     }
+    // }
 
     get f() { return this.addForm.controls; }
 

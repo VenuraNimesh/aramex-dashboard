@@ -54,8 +54,6 @@
         <br>
         <div class="col-md-12">
             <div class="card">
-
-
                 <div class="card-body">
 
                     <form class="my-form">
@@ -112,6 +110,15 @@
                                         </td>
                                     </ng-container>
 
+                                    <!-- <ng-container matColumnDef="delete">
+                                        <th mat-header-cell *matHeaderCellDef> </th>
+                                        <td mat-cell *matCellDef="let element">
+                                            <button mat-raised-button type="button" matTooltip="Remove" [matTooltipPosition]="'above'" class="btn btn-danger btn-link btn-sm btn-just-icon" (click)="deleteRider(element.nic)">
+                                                <i class="material-icons">close</i>
+                                            </button>
+                                        </td>
+                                    </ng-container> -->
+
                                     <!-- <ng-container matColumnDef="checkBox">
                                         <th mat-header-cell *matHeaderCellDef> </th>
                                         <td mat-cell *matCellDef="let element">
@@ -154,80 +161,6 @@
                                 </div> -->
                             </div>
                         </div>
-                        <!-- <div class="modal-dialog modal-lg" style="width:1250px;"> -->
-                        <!-- <ng-template #modalData let-modal>
-
-                            <div class="modal-header">
-                                <h4 class="modal-title" id="modal-basic-title">Printing List</h4>
-                                <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
-                                <span aria-hidden="true">×</span>
-                            </button>
-                            </div>
-
-                            <div id="printable">
-                                <div class="modal-body">
-                                    <div class="table-responsive">
-                                        <div class="table-responsive">
-                                            <table mat-table [dataSource]="printingOrdersArr" class="table table-striped">
-
-                                                <ng-container matColumnDef="orderID">
-                                                    <th mat-header-cell *matHeaderCellDef> Order ID </th>
-                                                    <td mat-cell *matCellDef="let element"> {{element.orderID}} </td>
-                                                </ng-container>
-
-                                                <ng-container matColumnDef="customerName">
-                                                    <th mat-header-cell *matHeaderCellDef> Customer Name </th>
-                                                    <td mat-cell *matCellDef="let element"> {{element.customerName}} </td>
-                                                </ng-container>
-
-                                                <ng-container matColumnDef="address">
-                                                    <th mat-header-cell *matHeaderCellDef> Address </th>
-                                                    <td mat-cell *matCellDef="let element"> {{element.address}} </td>
-                                                </ng-container>
-
-                                                <ng-container matColumnDef="codAmount">
-                                                    <th mat-header-cell *matHeaderCellDef> COD Amount </th>
-                                                    <td mat-cell *matCellDef="let element"> {{element.codAmount}} </td>
-                                                </ng-container>
-
-                                                <ng-container matColumnDef="createdDate">
-                                                    <th mat-header-cell *matHeaderCellDef> Created Date </th>
-                                                    <td mat-cell *matCellDef="let element"> {{element.createdDate}} </td>
-                                                </ng-container>
-
-                                                <ng-container matColumnDef="rider">
-                                                    <th mat-header-cell *matHeaderCellDef> Rider </th>
-                                                    <td mat-cell *matCellDef="let element"> {{element.rider}} </td>
-                                                </ng-container>
-
-                                                <ng-container matColumnDef="qrCode">
-                                                    <th mat-header-cell *matHeaderCellDef> QR </th>
-                                                    <td mat-cell *matCellDef="let element">
-                                                        <div *ngIf="element.qrCode"><img src="data:image/png;base64,{{element.qrCode}}" width="100px" height="100px"></div>
-                                                    </td>
-                                                </ng-container>
-
-                                                <tr mat-header-row *matHeaderRowDef="printingColumns"></tr>
-                                                <tr mat-row *matRowDef="let row; columns: printingColumns;"></tr>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="modal-footer">
-                                    <div class="col-md-12">
-                                        <div class="row justify-content-center align-items-center">
-                                            <div class="col-md-12">
-                                                <button mat-raised-button color="primary" type="submit" class="btn btn-success" (click)="printOrders();">Print</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                        </ng-template> -->
-                        <!-- </div> -->
                     </div>
                 </div>
             </div>

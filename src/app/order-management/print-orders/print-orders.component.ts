@@ -207,9 +207,13 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
 
   triggerModal(content: any, element:Order) {
     console.log("eleme",element)
+    //Rider dosen't change when try to change the rider when in the same forms
     this.previousRiderID =  element.riderID;
-    let orderCreatedDate = new Date(element.createdDate).toLocaleString();
-    this.orderDate = (orderCreatedDate.split(",")[0]).replace(/[/]/g, "-");
+    //let orderCreatedDate = new Date(element.createdDate).toLocaleString();
+    //console.log("orderCreatedDate",orderCreatedDate)
+    //this.orderDate = (orderCreatedDate.split(",")[0]).replace(/[/]/g, "-");
+    this.orderDate = (element.createdDate).replace(/[/]/g, "-");
+    console.log("orderDate",this.orderDate)
 
     this.updateOrderID = element.orderID;
 
