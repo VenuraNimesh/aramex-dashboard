@@ -23,7 +23,14 @@ export class RoleGuardService implements CanActivate {
     console.log("role",this.role)
     //REmove this
     //this.role = 'admin'
-    if (this.role) {
+
+      // if (this.role && this.role == 'rider') {
+      //     this.router.navigate(['dashboard-rider']);
+      // } else  if (this.role && this.role == 'admin') {
+      //     this.router.navigate(['dashboard']);
+      // }
+
+      if (this.role) {
       if(route.data.roles && route.data.roles.indexOf(this.role) === -1){
         return false;
       }

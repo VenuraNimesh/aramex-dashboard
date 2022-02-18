@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { RoleGuardService as RoleGuard} from '../../auth/role-guard.service';
+import { RedirectGuardService as RedirectGuard} from '../../auth/redirect-guard.service';
 import { Role } from '../../models/role'
 
 import { DashboardComponent } from '../../dashboard/dashboard.component';
@@ -21,11 +22,13 @@ import { PrintOrdersComponent } from 'app/order-management/print-orders/print-or
 import {DashboardRiderComponent} from '../../dashboard-rider/dashboard-rider.component';
 
 export const AdminLayoutRoutes: Routes = [
-    { path: '', redirectTo: 'login' },
+    { path: '', canActivate: [RedirectGuard] },
     { path: 'dashboard', component: DashboardComponent,
         // canActivate: [RoleGuard], data: { roles: [Role.Admin]}
         },
-    { path: 'dashboard-rider', component: DashboardRiderComponent},
+    { path: 'dashboard-rider', component: DashboardRiderComponent,
+        // canActivate: [RoleGuard], data: { roles: [Role.Rider]}
+        },
     // { path: 'user-profile', component: UserProfileComponent },
     // { path: 'table-list', component: TableListComponent },
     // { path: 'typography', component: TypographyComponent },

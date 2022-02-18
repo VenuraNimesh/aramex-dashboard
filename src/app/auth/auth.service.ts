@@ -188,6 +188,7 @@ export class AuthService {
                   this.loggedIn.next(true);
                   resolve();
                     this.role.next(user.role);
+                    localStorage.setItem('userId', user.email);
                     this.router.navigate(['/dashboard']);
                     return user;
                 } else {
