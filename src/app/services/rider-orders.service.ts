@@ -66,4 +66,17 @@ export class RiderOrdersService {
     return this.ordersArr$.asObservable();
   }
 
+  updateRiderOrders(updatingOrder) {
+    return new Promise<void>((resolve, reject) => {
+      this.firestore.collection('order-table').doc(updatingOrder.orderID)
+      .update(updatingOrder)
+      .then(() => {
+        resolve();
+      }).catch((err) => {
+        console.log(err)
+        reject(updatingOrder.orderID)
+      })
+    })
+  }
+
 }

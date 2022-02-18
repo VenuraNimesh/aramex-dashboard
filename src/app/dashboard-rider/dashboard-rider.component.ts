@@ -31,7 +31,7 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
     addForm: FormGroup;
     submitted = false;
 
-    public displayedColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode'];
+    public displayedColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode', 'status', 'success', 'return'];
     dataSource: MatTableDataSource<Order>;
 
     closeModal: string | undefined;
@@ -43,6 +43,7 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
                 private formBuilder: FormBuilder,
                 private modalService: NgbModal,
                 private orderService: OrderService,
+                private snackBar: MatSnackBar,
                 private riderOrderService: RiderOrdersService
     ) {
         console.log("user",localStorage.getItem("userId"))
@@ -170,6 +171,74 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
                 this.dataSource = new MatTableDataSource(eventOrdersArr);
             }
         }
+    }
+
+    suceessOrder(element:Order){
+        
+        let updatingOrder = {} as any;
+        updatingOrder.orderID = element.orderID;
+        updatingOrder.state = -1;
+
+        this.riderOrderService.updateRiderOrders(updatingOrder)
+        .then(() => {
+            this.snackBar.open('Order Delivered', 'Undo', {
+              duration: 3000
+            });
+          })
+          .catch(err => {
+            console.log(err)
+            this.snackBar.open('Order Error', 'Undo', {
+              duration: 3000
+            });
+          })
+    }
+
+    returnOrder(orderDetails:Order){
+        let _state: any;
+
+        //Once order returned again it can be return after 1 hour
+        let nextReturnTime = orderDetails.updateDate + (24 * 60 * 60 * 1000);
+      
+        if(orderDetails.state < 3){
+            if(Date.now() > nextReturnTime){
+                _state = orderDetails.state + 1;
+
+                let updatingOrder = {} as any;
+                updatingOrder.orderID = orderDetails.orderID;
+                updatingOrder.state = _state;
+                updatingOrder.updateDate = Date.now();
+    
+                this.riderOrderService.updateRiderOrders(updatingOrder)
+                .then(() => {
+                    this.snackBar.open('Order Returned', 'Undo', {
+                      duration: 3000
+                    });
+                  })
+                  .catch(err => {
+                    console.log(err)
+                    this.snackBar.open('Order Error', 'Undo', {
+                      duration: 3000
+                    });
+                  })
+            }
+
+            else{
+                console.log('Order cannot be return until one hour')
+                this.snackBar.open('Order cannot be return until one hour within same day', 'Undo', {
+                    duration: 3000
+                });
+            }
+        }
+            
+        else {
+            //Develop this part
+            console.log('Return to Aramex')
+            this.snackBar.open('Return Order to Aramex', 'Undo', {
+                duration: 3000
+            });
+        }
+            
+        
     }
 
 
