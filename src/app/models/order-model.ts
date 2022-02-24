@@ -9,4 +9,6 @@ export interface Order {
     updateDate: any;
     qrCode: string;
     state: number;
+    description: string;
+    riderReasons: Array<string>;
 }

@@ -1,0 +1,199 @@
+<div class="main-content">
+    <div class="container-fluid">
+
+        <form class="my-form" [formGroup]="addForm" (ngSubmit)="filterByDate()">
+            <div class="row">
+                <mat-form-field class="col-md-4">
+                    <input matInput [matDatepicker]="picker" placeholder="Choose Start date" formControlName="startPicker" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.startPicker.errors }">
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+                <div *ngIf="submitted && !!f.startPicker.errors" class="invalid-feedback">
+                    <div *ngIf="!!f.startPicker.errors.required" style="color: red">Starting Date is required</div>
+                </div>
+
+                <mat-form-field class="col-md-4">
+                    <input matInput [matDatepicker]="picker1" placeholder="Choose End date" formControlName="endPicker" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.endPicker.errors }">
+                    <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                    <mat-datepicker #picker1></mat-datepicker>
+                </mat-form-field>
+                <div *ngIf="submitted && !!f.endPicker.errors" class="invalid-feedback">
+                    <div *ngIf="!!f.endPicker.errors.required" style="color: red">End Date is required</div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="row justify-content-center align-items-center">
+                        <div class="col-md-4">
+                            <button mat-raised-button class="btn btn-danger pull-left" type="submit">Filter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- <img src="data:image/png;base64, iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQMAAADS6sNKAAAABlBMVEX///8AAABVwtN+AAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAA1BJREFUeJztmk2O2zAMhQnkADmSr5ajzVF8DK+sRiTfI20nbVc1C5ALw5I+SwPwXxkZLrvIssmUB4bvx1jfw5c8Qf1I8/8rP8b2RlfjMXflV930GbwO5+L7OPC7zkrzBfi5tio/Dm/6+Xy8bLep7sy/DWZgbVrSMlGzqeYL8qpT8Iri8Y3XNcHWM1I0X5mHKKULePtoP0KjIGVRofmKfHJi5TVpS9L+for/ESSM3yTxEf+bv5V3yfo9zA3zZJMr//nRfFVeJbvziT9JFGA+tKL7qzT/j3koFEqeYvxCxUe5deU1S+tOk9f6rfny/CkTgzd/ZxoPK2E60CKOlVzzFfipxvP9xs6NcqeEeuzCW/+F0xYMm6/BRxi+DAVNs+s3mQ57LbcfAe/HNF+Aj4oLvTHNQyXtMciLBK8GMHKl3nw1flyEPKK3lVs/bitjQ63m6ZvX3U+/6cadSvO38wzI46jpTVJ2TvqFg6/PbDWJt/Aw/47m7+ahzN/o19P3yDxnwpJWoU2ldN98CX4cs+7pDbtxB3Zd6c320OOaL8int9OPwNl/8R0vqPUQVNlhSajPm7+XP+j3pNrQ+Z77KfbSMAWtwvC5sNNuviJPTZvwlyfq1wxGzIhe3nphLurz5mvwLK2wBq+d8lqSftP9WK7A4/9/hg95evMV+AEH33LWdZ6/Jyryw4QeBbnHgui/wFt+b74Cr167oQrj57IkdXv/xahAIPMbrlN08+bv5kcWROVzkIY7p/73kS65/TgW7ks6uPkSPNT4R/2G/ZhHR7hYp8EMBImrvzd/B+8N78f+N5tH4ndruFIa17flxKPea/5+PiT3v7Fw0q/Q1Ufuv9BjeWJovgZ/uJr0IfRLxw6edyWreD/1YtWGuUO/1vzd/MixWJWczcOFvMDp2X9Fg2xJoPmSfBLycZ21oT53wUduK4m3LaX5AnwoNJRst1Yh5vn+/wBH3spw58Momi/I54JqfOVXNZ5I8rzAjKjv9vNovgKfEu6hyBK0yj73mbetxTPBSwOH8yLN1+XDMr7qd5MkiY89mq/EU+0mka+f6KwOfORy58Uphovm6/FRMPNWMjrnHP8H+y+rrS3db96dNV+Epy4j6w6WW3/BHxpqE741fzf/CwHphwAwpC6tAAAAAElFTkSuQmCC"> -->
+            </div>
+        </form>
+
+        <br>
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header card-header-warning">
+                    <h4 class="card-title ">Search By Rider</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form class="my-form">
+
+                        <mat-form-field class="full-width">
+                            <mat-label>Riders</mat-label>
+                            <mat-select formControlName="dt_name" class="form-control" (selectionChange)="selectChangeHandler($event.value)">
+                                <mat-option *ngFor="let name of ridersNameArr" [value]="name">
+                                    {{name}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </form>
+
+                    <br><br>
+                    <div class="card">
+                        <div class="card-header card-header-warning">
+                            <h4 class="card-title">View Returned Orders</h4>
+                            <!-- <p class="card-category">New employees on 15th September, 2016</p> -->
+                        </div>
+                        <div class="table-responsive">
+                            <div class="table-responsive">
+                                <table mat-table [dataSource]="dataSource" class="table table-striped">
+
+                                    <ng-container matColumnDef="orderID">
+                                        <th mat-header-cell *matHeaderCellDef> Order ID </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.orderID}} </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="customerName">
+                                        <th mat-header-cell *matHeaderCellDef> Customer Name </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.customerName}} </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="address">
+                                        <th mat-header-cell *matHeaderCellDef> Address </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.address}} </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="codAmount">
+                                        <th mat-header-cell *matHeaderCellDef> COD Amount </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.codAmount}} </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="createdDate">
+                                        <th mat-header-cell *matHeaderCellDef> Created Date </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.createdDate}} </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="rider">
+                                        <th mat-header-cell *matHeaderCellDef> Rider </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.rider}} </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="reason">
+                                        <th mat-header-cell *matHeaderCellDef> Reason </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.description}} </td>
+                                    </ng-container>
+
+                                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                                </table>
+
+                                <mat-paginator #paginator [pageSizeOptions]="[50, 100, 200]" showFirstLastButtons>
+                                </mat-paginator>
+
+                                <!-- <div class="row" style="display: flex; justify-content: space-between;">
+                                    <div class="col-md-4">
+                                        <button mat-raised-button class="btn btn-success pull-left" type="submit" (click)="exportOrders(modalData)">Export</button>
+                                    </div>
+
+                                    <div>
+                                        <mat-paginator #paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons>
+                                        </mat-paginator>
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
+                        <!-- <div class="modal-dialog modal-lg" style="width:1250px;"> -->
+                        <!-- <ng-template #modalData let-modal>
+
+                            <div class="modal-header">
+                                <h4 class="modal-title" id="modal-basic-title">Printing List</h4>
+                                <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+                                <span aria-hidden="true">×</span>
+                            </button>
+                            </div>
+
+                            <div id="printable">
+                                <div class="modal-body">
+                                    <div class="table-responsive">
+                                        <div class="table-responsive">
+                                            <table mat-table [dataSource]="printingOrdersArr" class="table table-striped">
+
+                                                <ng-container matColumnDef="orderID">
+                                                    <th mat-header-cell *matHeaderCellDef> Order ID </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.orderID}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="customerName">
+                                                    <th mat-header-cell *matHeaderCellDef> Customer Name </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.customerName}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="address">
+                                                    <th mat-header-cell *matHeaderCellDef> Address </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.address}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="codAmount">
+                                                    <th mat-header-cell *matHeaderCellDef> COD Amount </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.codAmount}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="createdDate">
+                                                    <th mat-header-cell *matHeaderCellDef> Created Date </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.createdDate}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="rider">
+                                                    <th mat-header-cell *matHeaderCellDef> Rider </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.rider}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="qrCode">
+                                                    <th mat-header-cell *matHeaderCellDef> QR </th>
+                                                    <td mat-cell *matCellDef="let element">
+                                                        <div *ngIf="element.qrCode"><img src="data:image/png;base64,{{element.qrCode}}" width="100px" height="100px"></div>
+                                                    </td>
+                                                </ng-container>
+
+                                                <tr mat-header-row *matHeaderRowDef="printingColumns"></tr>
+                                                <tr mat-row *matRowDef="let row; columns: printingColumns;"></tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer">
+                                    <div class="col-md-12">
+                                        <div class="row justify-content-center align-items-center">
+                                            <div class="col-md-12">
+                                                <button mat-raised-button color="primary" type="submit" class="btn btn-success" (click)="printOrders();">Print</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </ng-template> -->
+                        <!-- </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

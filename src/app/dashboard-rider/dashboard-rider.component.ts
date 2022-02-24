@@ -10,8 +10,8 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material';
 import { ModalDismissReasons, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Rider } from 'app/models/rider-model';
-import {BehaviorSubject} from 'rxjs/BehaviorSubject';
-import {AngularFirestore} from '@angular/fire/firestore';
+import { BehaviorSubject } from 'rxjs/BehaviorSubject';
+import { AngularFirestore } from '@angular/fire/firestore';
 import { RiderOrdersService } from 'app/services/rider-orders.service';
 
 @Component({
@@ -21,14 +21,21 @@ import { RiderOrdersService } from 'app/services/rider-orders.service';
 })
 export class DashboardRiderComponent implements AfterViewInit, OnInit {
 
-    staffUserCount: String
-    orderCount: any
+    staffUserCount: String;
+    orderCount: any;
     ordersArr: Array<Order> = [];
+    returnReasonsArr: Array<string> = ['No Reply', 'No Response', 'Nobody', 'Unhappy Customer'];
+    returnReasonsUptoDate: Array<string> = [];
     printingOrdersArr: Array<Order> = [];
     filteredOrdersArr: Array<Order> = [];
-    subscription:any;
+    subscription: any;
+
+    returnOrderId: string;
+    riderReturnReason: string;
+    riderAttempt: number;
 
     addForm: FormGroup;
+    returnForm: FormGroup;
     submitted = false;
 
     public displayedColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode', 'status', 'success', 'return'];
@@ -40,13 +47,13 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
 
 
     constructor(private firestore: AngularFirestore,
-                private formBuilder: FormBuilder,
-                private modalService: NgbModal,
-                private orderService: OrderService,
-                private snackBar: MatSnackBar,
-                private riderOrderService: RiderOrdersService
+        private formBuilder: FormBuilder,
+        private modalService: NgbModal,
+        private orderService: OrderService,
+        private snackBar: MatSnackBar,
+        private riderOrderService: RiderOrdersService
     ) {
-        console.log("user",localStorage.getItem("userId"))
+        console.log("user", localStorage.getItem("userId"))
         this.subscription = this.riderOrderService.getAllRiderOrders().subscribe(async orderData => {
             this.ordersArr = await orderData as Array<Order>;
             this.orderCount = this.ordersArr.length;
@@ -80,7 +87,7 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
         // });
 
 
-        }
+    }
 
     // constructor(
     //     private orderService: OrderService,
@@ -173,63 +180,131 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
         }
     }
 
-    suceessOrder(element:Order){
-        
+    triggerModal(content: any, element: Order) {
+        this.returnOrderId = element.orderID;
+        this.riderAttempt = element.state;
+        this.returnReasonsUptoDate = element.riderReasons;
+        this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then((res) => {
+            this.closeModal = `Closed with: ${res}`;
+        }, (res) => {
+            this.closeModal = `Dismissed ${this.getDismissReason(res)}`;
+        });
+    }
+
+    selectChangeReason(event) {
+        switch (event) {
+            case this.returnReasonsArr[1]:
+                this.riderReturnReason = this.returnReasonsArr[1];
+                console.log(this.returnReasonsArr[1]);
+                break;
+            case this.returnReasonsArr[2]:
+                this.riderReturnReason = this.returnReasonsArr[2];
+                console.log(this.returnReasonsArr[2]);
+                break;
+            case this.returnReasonsArr[3]:
+                this.riderReturnReason = this.returnReasonsArr[3];
+                console.log(this.returnReasonsArr[3]);
+                break;
+            case this.returnReasonsArr[4]:
+                this.riderReturnReason = this.returnReasonsArr[4];
+                console.log(this.returnReasonsArr[4]);
+                break;
+            default:
+                this.riderReturnReason = "No such day exists!";
+                break;
+        }
+    }
+
+    updateReturnOrder() {
+        this.submitted = true;
+
+        if (this.returnForm.invalid) {
+            return;
+        }
+
+        if (this.riderAttempt == 3) {
+            this.snackBar.open('Maximum Attempts Reached', 'Undo', {
+                duration: 3000
+            });
+        } else {
+            let order = {} as Order;
+            order.riderReasons = this.returnReasonsUptoDate;
+            order.riderReasons.push(this.riderReturnReason);
+            order.state = this.riderAttempt++;
+
+            this.orderService.updateReturnedOrder(order, this.returnOrderId).then(() => {
+                this.snackBar.open('Order Returned', 'Undo', {
+                    duration: 3000
+                });
+            })
+                .catch(err => {
+                    console.log(err)
+                    this.snackBar.open('Order Not Returned', 'Undo', {
+                        duration: 3000
+                    });
+                })
+        }
+
+
+    }
+
+    suceessOrder(element: Order) {
+
         let updatingOrder = {} as any;
         updatingOrder.orderID = element.orderID;
         updatingOrder.state = -1;
 
         this.riderOrderService.updateRiderOrders(updatingOrder)
-        .then(() => {
-            this.snackBar.open('Order Delivered', 'Undo', {
-              duration: 3000
-            });
-          })
-          .catch(err => {
-            console.log(err)
-            this.snackBar.open('Order Error', 'Undo', {
-              duration: 3000
-            });
-          })
+            .then(() => {
+                this.snackBar.open('Order Delivered', 'Undo', {
+                    duration: 3000
+                });
+            })
+            .catch(err => {
+                console.log(err)
+                this.snackBar.open('Order Error', 'Undo', {
+                    duration: 3000
+                });
+            })
     }
 
-    returnOrder(orderDetails:Order){
+    returnOrder(orderDetails: Order) {
         let _state: any;
 
         //Once order returned again it can be return after 1 hour
         let nextReturnTime = orderDetails.updateDate + (24 * 60 * 60 * 1000);
-      
-        if(orderDetails.state < 3){
-            if(Date.now() > nextReturnTime){
+
+        if (orderDetails.state < 3) {
+            if (Date.now() > nextReturnTime) {
                 _state = orderDetails.state + 1;
 
                 let updatingOrder = {} as any;
                 updatingOrder.orderID = orderDetails.orderID;
                 updatingOrder.state = _state;
                 updatingOrder.updateDate = Date.now();
-    
+
                 this.riderOrderService.updateRiderOrders(updatingOrder)
-                .then(() => {
-                    this.snackBar.open('Order Returned', 'Undo', {
-                      duration: 3000
-                    });
-                  })
-                  .catch(err => {
-                    console.log(err)
-                    this.snackBar.open('Order Error', 'Undo', {
-                      duration: 3000
-                    });
-                  })
+                    .then(() => {
+                        this.snackBar.open('Order Returned', 'Undo', {
+                            duration: 3000
+                        });
+                    })
+                    .catch(err => {
+                        console.log(err)
+                        this.snackBar.open('Order Error', 'Undo', {
+                            duration: 3000
+                        });
+                    })
             }
 
-            else{
+            else {
                 console.log('Order cannot be return until one hour')
                 this.snackBar.open('Order cannot be return until one hour within same day', 'Undo', {
                     duration: 3000
                 });
             }
         }
-            
+
         else {
             //Develop this part
             console.log('Return to Aramex')
@@ -237,8 +312,8 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
                 duration: 3000
             });
         }
-            
-        
+
+
     }
 
 
@@ -327,6 +402,10 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
         this.addForm = this.formBuilder.group({
             startPicker: ['', Validators.required],
             endPicker: ['', Validators.required]
+        });
+
+        this.returnForm = this.formBuilder.group({
+            dt_name: ['']
         });
 
         const dataDailySalesChart: any = {
