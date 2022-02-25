@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
-import { Router, CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
-import { AuthService } from './auth.service';
+import {Injectable} from '@angular/core';
+import {Router, CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot} from '@angular/router';
+import {AuthService} from './auth.service';
 
 @Injectable({
     providedIn: 'root'
@@ -16,11 +16,16 @@ export class RedirectGuardService implements CanActivate {
     ) {
         this.authService.roleguard
             .subscribe(value => {
-                this.role = value});
+                this.role = value
+            });
     }
 
     canActivate(route: ActivatedRouteSnapshot): boolean {
-        console.log("role",this.role)
+        console.log('role', this.role)
+
+        this.role = localStorage.getItem('role')
+        console.log('role', this.role)
+
 
         if (this.role == null) {
             this.router.navigate(['/login']);

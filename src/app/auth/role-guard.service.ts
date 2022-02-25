@@ -17,6 +17,8 @@ export class RoleGuardService implements CanActivate {
     this.authService.roleguard
     .subscribe(value => {
       this.role = value});
+
+
   }
 
   canActivate(route: ActivatedRouteSnapshot): boolean {
@@ -29,7 +31,11 @@ export class RoleGuardService implements CanActivate {
       // } else  if (this.role && this.role == 'admin') {
       //     this.router.navigate(['dashboard']);
       // }
-
+      // if (this.role == null) {
+      //     this.role = localStorage.getItem('role')
+      //     console.log('yyyyyyyyyyyy role')
+      //     console.log(this.role)
+      // }
       if (this.role) {
       if(route.data.roles && route.data.roles.indexOf(this.role) === -1){
         return false;
