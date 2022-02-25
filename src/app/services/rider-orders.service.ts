@@ -22,7 +22,7 @@ export class RiderOrdersService {
 
     // this.subscription = this.firestore.collection('rider-table').doc(userId).collection('orders').doc(orderDate)
     //   .snapshotChanges()
-    //   .subscribe(doc => {
+    //   .subscribe(async doc => {
     //     this.ordersArr = [];
     //     const orderIDArray = doc.payload.data() as any;
 
@@ -46,23 +46,63 @@ export class RiderOrdersService {
 
     this.subscription = this.firestore.collection('rider-table').doc(userId).collection('orders').doc(orderDate)
       .snapshotChanges()
-      .subscribe(doc => {
+      .subscribe(async doc => {
         this.ordersArr = [];
         const orderIDArray = doc.payload.data() as any;
 
         orderIDArray['ordersArray'].forEach(async orderDocID => {
           console.log('docID', orderDocID);
-          await this.firestore.collection('order-table').doc(orderDocID).get().toPromise().then(doc => {
-            const orderDoc = doc.data() as Order;
+          await this.firestore.collection('order-table').doc(orderDocID).get().toPromise().then(docs => {
+            const orderDoc = docs.data() as Order;
             this.ordersArr.push(orderDoc);
           })
           this.ordersArr$.next(this.ordersArr);
         })
+
+        // await orderIDArray['ordersArray'].forEach(async orderDocID => {
+        //   console.log('docID', orderDocID);
+        //   await this.firestore.collection('order-table').doc(orderDocID).snapshotChanges().subscribe(async doc => {
+        //     const orderDoc = await doc.payload.data() as Order;
+        //     this.ordersArr.push(orderDoc);
+        //   })
+        //   this.ordersArr$.next(this.ordersArr);
+        // })
+      })
+  }
+
+  private orderDataa() {
+    let userId = localStorage.getItem('userId');
+    console.log("UserID",userId)
+    let todayDate = new Date(Date.now()).toLocaleString();
+    let orderDate = (todayDate.split(",")[0]).replace(/[/]/g, "-");
+    console.log("orderDate",orderDate)
+
+    this.firestore.collection('rider-table').doc(userId).collection('orders').doc(orderDate).snapshotChanges().subscribe(async doc => {
+        this.ordersArr = [];
+        const orderIDArray = doc.payload.data() as any;
+
+        await orderIDArray['ordersArray'].forEach(async orderDocID => {
+          console.log('docIDs', orderDocID);
+          await this.firestore.collection('order-table').doc(orderDocID).get().subscribe(async docs => {
+            const orderDoc = await docs.data() as Order;
+            this.ordersArr.push(orderDoc);
+          })
+          this.ordersArr$.next(this.ordersArr);
+        })
+
+        // await orderIDArray['ordersArray'].forEach(async orderDocID => {
+        //   console.log('docID', orderDocID);
+        //   await this.firestore.collection('order-table').doc(orderDocID).snapshotChanges().subscribe(async doc => {
+        //     const orderDoc = await doc.payload.data() as Order;
+        //     this.ordersArr.push(orderDoc);
+        //   })
+        //   this.ordersArr$.next(this.ordersArr);
+        // })
       })
   }
 
   getAllRiderOrders(): Observable<any> {
-    this.orderData();
+    this.orderDataa();
     return this.ordersArr$.asObservable();
   }
 
@@ -71,7 +111,7 @@ export class RiderOrdersService {
       this.firestore.collection('order-table').doc(updatingOrder.orderID)
       .update(updatingOrder)
       .then(() => {
-        resolve();
+        resolve(updatingOrder.orderID);
       }).catch((err) => {
         console.log(err)
         reject(updatingOrder.orderID)

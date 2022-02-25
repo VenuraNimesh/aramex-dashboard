@@ -23,9 +23,10 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
 
     staffUserCount: String;
     orderCount: any;
-    ordersArr: Array<Order> = [];
+    ordersArr: any;
     returnReasonsArr: Array<string> = ['No Reply', 'No Response', 'Nobody', 'Unhappy Customer'];
     returnReasonsUptoDate: Array<string> = [];
+
     printingOrdersArr: Array<Order> = [];
     filteredOrdersArr: Array<Order> = [];
     subscription: any;
@@ -55,7 +56,8 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
     ) {
         console.log("user", localStorage.getItem("userId"))
         this.subscription = this.riderOrderService.getAllRiderOrders().subscribe(async orderData => {
-            this.ordersArr = await orderData as Array<Order>;
+            this.ordersArr = await orderData as any;
+            console.log("OrderA", this.ordersArr)
             this.orderCount = this.ordersArr.length;
             this.dataSource = new MatTableDataSource(this.ordersArr);
         })
@@ -117,8 +119,7 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
         this.dataSource = new MatTableDataSource(this.ordersArr);
         this.dataSource.paginator = this.paginator;
         this.orderCount = this.ordersArr.length;
-        console.log('orderCount');
-        console.log(this.orderCount);
+        console.log('orderArrayAfter', this.ordersArr);
     }
 
     // ngOnDestroy() {
