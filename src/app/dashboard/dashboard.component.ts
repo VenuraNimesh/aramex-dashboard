@@ -29,9 +29,11 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   filteredOrdersArr: Array<Order> = [];
 
   addForm: FormGroup;
+  returnForm: FormGroup;
+  returnOrderId: string;
   submitted = false;
 
-  public displayedColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode', 'status'];
+  public displayedColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode', 'status', 'return'];
   public printingColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode'];
   dataSource: MatTableDataSource<Order>;
 
@@ -48,7 +50,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     private modalService: NgbModal,
     ) {
 
-    this.orderService.getAllOrders().subscribe(orderData => {
+    this.orderService.getSuccessOrders().subscribe(orderData => {
       this.ordersArr = orderData as Array<Order>;
       console.log("Orders",this.ordersArr)
       this.orderCount = this.ordersArr.length;
@@ -232,6 +234,11 @@ export class DashboardComponent implements AfterViewInit, OnInit {
       endPicker: ['', Validators.required]
     });
 
+    this.returnForm = this.formBuilder.group({
+      ordeerId: [''],
+      description: ['', Validators.required]
+    });
+
     const dataDailySalesChart: any = {
       labels: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
       series: [
@@ -309,6 +316,39 @@ export class DashboardComponent implements AfterViewInit, OnInit {
 
     //start animation for the Emails Subscription Chart
     this.startAnimationForBarChart(websiteViewsChart);
+  }
+
+  triggerModal(content: any, element:Order) {
+    this.returnOrderId = element.orderID;
+    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then((res) => {
+      this.closeModal = `Closed with: ${res}`;
+    }, (res) => {
+      this.closeModal = `Dismissed ${this.getDismissReason(res)}`;
+    });
+  }
+
+  updateReturnOrder(){
+    this.submitted = true;
+   
+    if (this.returnForm.invalid) {
+      return;
+    }
+
+    let order = {} as any;
+    order.description = this.returnForm.get('description').value;
+    order.state = 4;
+
+    this.orderService.updateReturnedOrder(order, this.returnOrderId).then(()=>{
+      this.snackBar.open('Order Returned', 'Undo', {
+        duration: 3000
+      });
+    })
+    .catch(err => {
+      console.log(err)
+      this.snackBar.open('Order Not Returned', 'Undo', {
+        duration: 3000
+      });
+    })
   }
 
 }

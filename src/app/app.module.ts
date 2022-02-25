@@ -42,6 +42,7 @@ import { MaterialDesignFrameworkModule } from 'angular6-json-schema-form';
 import { Bootstrap4FrameworkModule } from 'angular6-json-schema-form';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { DashboardRiderComponent } from './dashboard-rider/dashboard-rider.component';
+import { ReturnedOrdersComponent } from './order-management/returned-orders/returned-orders.component';
 
 @NgModule({
   imports: [

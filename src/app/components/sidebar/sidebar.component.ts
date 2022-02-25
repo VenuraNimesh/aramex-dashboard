@@ -11,6 +11,7 @@ declare interface RouteInfo {
 export const ROUTES: RouteInfo[] = [
   { path: '', title: 'Dashboard', icon: 'dashboard', class: '' },
   { path: '/add-orders', title: 'Add Orders', icon: 'add_to_queue', class: '' },
+  { path: '/returned-orders', title: 'Returned Orders', icon: 'add_to_queue', class: '' },
   // { path: '/add-user', title: 'Add Staff User', icon: 'person_add', class: '' },
   // { path: '/update-user', title: 'Update Staff User', icon: 'edit', class: '' },
   // { path: '/view-user', title: 'View Staff User', icon: 'perm_contact_calendar', class: '' },

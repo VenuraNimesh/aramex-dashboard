@@ -20,6 +20,7 @@ import { UpdateRidersComponent } from 'app/riders-management/update-riders/updat
 import { AddOrdersComponent } from 'app/order-management/add-orders/add-orders.component';
 import { PrintOrdersComponent } from 'app/order-management/print-orders/print-orders.component';
 import {DashboardRiderComponent} from '../../dashboard-rider/dashboard-rider.component';
+import { ReturnedOrdersComponent } from 'app/order-management/returned-orders/returned-orders.component';
 
 export const AdminLayoutRoutes: Routes = [
     { path: '', canActivate: [RedirectGuard] },
@@ -43,5 +44,6 @@ export const AdminLayoutRoutes: Routes = [
     { path: 'view-riders', component: ViewRidersComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}},
     { path: 'update-riders', component: UpdateRidersComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}},
     { path: 'add-orders', component: AddOrdersComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}},
-    { path: 'print-orders', component: PrintOrdersComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}}
+    { path: 'print-orders', component: PrintOrdersComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}},
+    { path: 'returned-orders', component: ReturnedOrdersComponent, canActivate: [RoleGuard], data: { roles: [Role.Admin, Role.OperationalUser]}}
 ];

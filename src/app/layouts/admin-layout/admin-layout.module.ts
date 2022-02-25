@@ -37,6 +37,7 @@ import {PrintOrdersComponent} from 'app/order-management/print-orders/print-orde
 
 import {HttpClientModule} from '@angular/common/http';
 import {DashboardRiderComponent} from '../../dashboard-rider/dashboard-rider.component';
+import { ReturnedOrdersComponent } from 'app/order-management/returned-orders/returned-orders.component';
 
 
 @NgModule({
@@ -75,6 +76,7 @@ import {DashboardRiderComponent} from '../../dashboard-rider/dashboard-rider.com
         ViewRidersComponent,
         UpdateRidersComponent,
         AddOrdersComponent,
+        ReturnedOrdersComponent,
         PrintOrdersComponent
     ],
     providers: [

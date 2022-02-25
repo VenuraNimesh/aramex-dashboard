@@ -75,7 +75,9 @@
         <form class="my-form" [formGroup]="addForm" (ngSubmit)="filterByDate()">
             <div class="row">
                 <mat-form-field class="col-md-4">
-                    <input matInput [matDatepicker]="picker" placeholder="Choose Start date" formControlName="startPicker" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.startPicker.errors }">
+                    <input matInput [matDatepicker]="picker" placeholder="Choose Start date"
+                        formControlName="startPicker" class="form-control"
+                        [ngClass]="{ 'is-invalid': submitted && f.startPicker.errors }">
                     <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                     <mat-datepicker #picker></mat-datepicker>
                 </mat-form-field>
@@ -84,7 +86,8 @@
                 </div>
 
                 <mat-form-field class="col-md-4">
-                    <input matInput [matDatepicker]="picker1" placeholder="Choose End date" formControlName="endPicker" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.endPicker.errors }">
+                    <input matInput [matDatepicker]="picker1" placeholder="Choose End date" formControlName="endPicker"
+                        class="form-control" [ngClass]="{ 'is-invalid': submitted && f.endPicker.errors }">
                     <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
                     <mat-datepicker #picker1></mat-datepicker>
                 </mat-form-field>
@@ -117,7 +120,8 @@
 
                         <mat-form-field class="full-width">
                             <mat-label>Riders</mat-label>
-                            <mat-select formControlName="dt_name" class="form-control" (selectionChange)="selectChangeHandler($event.value)">
+                            <mat-select formControlName="dt_name" class="form-control"
+                                (selectionChange)="selectChangeHandler($event.value)">
                                 <mat-option *ngFor="let name of ridersNameArr" [value]="name">
                                     {{name}}
                                 </mat-option>
@@ -126,7 +130,8 @@
                     </form>
 
                     <div class="col-md-12">
-                        <a routerLink="/print-orders"><button mat-raised-button class="btn btn-success pull-right" type="submit">Export</button></a>
+                        <a routerLink="/print-orders"><button mat-raised-button class="btn btn-success pull-right"
+                                type="submit">Export</button></a>
                     </div>
                     <br><br>
                     <div class="card">
@@ -171,7 +176,9 @@
                                     <ng-container matColumnDef="qrCode">
                                         <th mat-header-cell *matHeaderCellDef> QR </th>
                                         <td mat-cell *matCellDef="let element">
-                                            <div *ngIf="element.qrCode"><img src="data:image/png;base64,{{element.qrCode}}" width="100px" height="100px"></div>
+                                            <div *ngIf="element.qrCode"><img
+                                                    src="data:image/png;base64,{{element.qrCode}}" width="100px"
+                                                    height="100px"></div>
                                         </td>
                                     </ng-container>
 
@@ -202,19 +209,28 @@
                                         </td>
                                     </ng-container>
 
-                                    <!-- <ng-container matColumnDef="checkBox">
-                                        <th mat-header-cell *matHeaderCellDef> </th>
+                                    <!-- <ng-container matColumnDef="description">
+                                        <th mat-header-cell *matHeaderCellDef> Description </th>
                                         <td mat-cell *matCellDef="let element">
-                                            <div class="form-check">
-                                                <label class="form-check-label">
-                                                  <input class="form-check-input" type="checkbox" value="" (change)="getCheckboxValues($event,element)">
-                                                  <span class="form-check-sign">
-                                                      <span class="check"></span>
-                                                  </span>
-                                              </label>
-                                            </div>
+                                            <span *ngFor="let item of element.riderReasons" [value]="item">
+                                                {{item}}
+                                            </span>
+
                                         </td>
                                     </ng-container> -->
+
+                                    <ng-container matColumnDef="return">
+                                        <th mat-header-cell *matHeaderCellDef> Return </th>
+                                        <td mat-cell *matCellDef="let element">
+                                            <div class="form-check">
+                                                <div class="full-width">
+                                                    <button mat-raised-button style="background-color: brown;"
+                                                        class="btn btn-success pull-right" type="button"
+                                                        (click)="triggerModal(modalData, element)">Return</button>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </ng-container>
 
                                     <!-- <ng-container matColumnDef="delete">
                                         <th mat-header-cell *matHeaderCellDef> </th>
@@ -227,6 +243,61 @@
 
                                     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
                                     <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                                    <ng-template #modalData let-modal>
+                                        <div class="modal-header">
+                                            <h4 class="modal-title" id="modal-basic-title">Return Order</h4>
+                                            <button type="button" class="close" aria-label="Close"
+                                                (click)="modal.dismiss('Cross click')">
+                                                <span aria-hidden="true">×</span>
+                                            </button>
+                                        </div>
+                                        <form class="my-form" [formGroup]="returnForm" (ngSubmit)="updateReturnOrder()">
+
+                                            <!-- <div class="col-md-12">
+                                                <mat-form-field class="full-width">
+                                                    <mat-label>Branch</mat-label>
+                                                    <input matInput placeholder="Order ID" formControlName="itemId"
+                                                        class="form-control">
+                                                </mat-form-field>
+                                            </div> -->
+
+                                            <div class="col-md-12">
+                                                <mat-form-field class="full-width">
+                                                    <mat-label>Description*</mat-label>
+                                                    <input matInput placeholder="Description"
+                                                        formControlName="description" class="form-control"
+                                                        [ngClass]="{ 'is-invalid': submitted && f.description.errors }">
+                                                </mat-form-field>
+                                                <div *ngIf="submitted && !!f.description.errors"
+                                                    class="invalid-feedback">
+                                                    <div *ngIf="!!f.description.errors.required" style="color: red">
+                                                        Description is required
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- <div class="col-md-12">
+                                                <mat-form-field class="full-width">
+                                                    <mat-label>Branch</mat-label>
+                                                    <input matInput placeholder="Branch (Optional)"
+                                                        formControlName="dt_branch" class="form-control">
+                                                </mat-form-field>
+                                            </div> -->
+
+                                            <div class="col-md-12">
+                                                <div class="row justify-content-center align-items-center">
+                                                    <div class="col-md-12">
+                                                        <button mat-raised-button color="primary" type="submit"
+                                                            class="btn btn-success"> Return
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </form>
+                                    </ng-template>
+
                                 </table>
 
                                 <mat-paginator #paginator [pageSizeOptions]="[50, 100, 200]" showFirstLastButtons>
