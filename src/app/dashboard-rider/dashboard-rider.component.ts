@@ -184,6 +184,8 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
     triggerModal(content: any, element: Order) {
         this.returnOrderId = element.orderID;
         this.riderAttempt = element.state;
+        console.log("riderAttempt",this.riderAttempt)
+        console.log("eleme",element)
         this.returnReasonsUptoDate = element.riderReasons;
         this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then((res) => {
             this.closeModal = `Closed with: ${res}`;
@@ -223,15 +225,16 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
             return;
         }
 
-        if (this.riderAttempt == 3) {
+        if (this.riderAttempt >= 3) {
             this.snackBar.open('Maximum Attempts Reached', 'Undo', {
                 duration: 3000
             });
         } else {
             let order = {} as Order;
             order.riderReasons = this.returnReasonsUptoDate;
+            console.log("this.returnReasonsUptoDate",this.returnReasonsUptoDate)
             order.riderReasons.push(this.riderReturnReason);
-            order.state = this.riderAttempt++;
+            order.state = this.riderAttempt + 1;
 
             this.orderService.updateReturnedOrder(order, this.returnOrderId).then(() => {
                 this.snackBar.open('Order Returned', 'Undo', {
@@ -255,7 +258,8 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
         updatingOrder.orderID = element.orderID;
         updatingOrder.state = -1;
 
-        this.riderOrderService.updateRiderOrders(updatingOrder)
+        if(element.state < 3) {
+            this.riderOrderService.updateRiderOrders(updatingOrder)
             .then(() => {
                 this.snackBar.open('Order Delivered', 'Undo', {
                     duration: 3000
@@ -267,6 +271,13 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
                     duration: 3000
                 });
             })
+        }
+        else {
+            this.snackBar.open('Maximum Attempts Reached', 'Undo', {
+                duration: 3000
+            });
+        }
+        
     }
 
     returnOrder(orderDetails: Order) {

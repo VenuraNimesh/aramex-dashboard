@@ -96,6 +96,7 @@ export class AddOrdersComponent implements OnInit {
     order.createdDate = Date.now();
     order.updateDate = Date.now();
     order.state = 0;
+    order.riderReasons = [];
     console.log("Orders",order)
 
     if(this.isCod) {

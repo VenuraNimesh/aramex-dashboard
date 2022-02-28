@@ -22,9 +22,7 @@
         <form class="my-form" [formGroup]="addForm" (ngSubmit)="filterByDate()">
             <div class="row">
                 <mat-form-field class="col-md-4">
-                    <input matInput [matDatepicker]="picker" placeholder="Choose Start date"
-                        formControlName="startPicker" class="form-control"
-                        [ngClass]="{ 'is-invalid': submitted && f.startPicker.errors }">
+                    <input matInput [matDatepicker]="picker" placeholder="Choose Start date" formControlName="startPicker" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.startPicker.errors }">
                     <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                     <mat-datepicker #picker></mat-datepicker>
                 </mat-form-field>
@@ -33,8 +31,7 @@
                 </div>
 
                 <mat-form-field class="col-md-4">
-                    <input matInput [matDatepicker]="picker1" placeholder="Choose End date" formControlName="endPicker"
-                        class="form-control" [ngClass]="{ 'is-invalid': submitted && f.endPicker.errors }">
+                    <input matInput [matDatepicker]="picker1" placeholder="Choose End date" formControlName="endPicker" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.endPicker.errors }">
                     <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
                     <mat-datepicker #picker1></mat-datepicker>
                 </mat-form-field>
@@ -109,8 +106,7 @@
                                 <ng-container matColumnDef="qrCode">
                                     <th mat-header-cell *matHeaderCellDef> QR </th>
                                     <td mat-cell *matCellDef="let element">
-                                        <div *ngIf="element.qrCode"><img src="data:image/png;base64,{{element.qrCode}}"
-                                                width="100px" height="100px"></div>
+                                        <div *ngIf="element.qrCode"><img src="data:image/png;base64,{{element.qrCode}}" width="100px" height="100px"></div>
                                     </td>
                                 </ng-container>
 
@@ -133,6 +129,9 @@
                                             <div *ngSwitchCase="3">
                                                 Attempt 3
                                             </div>
+                                            <div *ngSwitchCase="4">
+                                                Returned To Aramex
+                                            </div>
                                         </div>
 
                                     </td>
@@ -141,10 +140,7 @@
                                 <ng-container matColumnDef="success">
                                     <th mat-header-cell *matHeaderCellDef> </th>
                                     <td mat-cell *matCellDef="let element">
-                                        <button mat-raised-button type="button" matTooltip="Sucess"
-                                            [matTooltipPosition]="'above'"
-                                            class="btn btn-success btn-link btn-sm btn-just-icon"
-                                            (click)="suceessOrder(element)">
+                                        <button mat-raised-button type="button" matTooltip="Sucess" [matTooltipPosition]="'above'" class="btn btn-success btn-link btn-sm btn-just-icon" (click)="suceessOrder(element)">
                                             <i class="material-icons">assignment_turned_in</i>
                                         </button>
                                     </td>
@@ -153,10 +149,7 @@
                                 <ng-container matColumnDef="return">
                                     <th mat-header-cell *matHeaderCellDef> </th>
                                     <td mat-cell *matCellDef="let element">
-                                        <button mat-raised-button type="button" matTooltip="Returned"
-                                            [matTooltipPosition]="'above'"
-                                            class="btn btn-danger btn-link btn-sm btn-just-icon"
-                                            (click)="triggerModal(modalData, element)">
+                                        <button mat-raised-button type="button" matTooltip="Returned" [matTooltipPosition]="'above'" class="btn btn-danger btn-link btn-sm btn-just-icon" (click)="triggerModal(modalData, element)">
                                             <i class="material-icons">assignment_returned</i>
                                         </button>
                                     </td>
@@ -165,8 +158,7 @@
                                 <ng-template #modalData let-modal>
                                     <div class="modal-header">
                                         <h4 class="modal-title" id="modal-basic-title">Return Order</h4>
-                                        <button type="button" class="close" aria-label="Close"
-                                            (click)="modal.dismiss('Cross click')">
+                                        <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
                                             <span aria-hidden="true">×</span>
                                         </button>
                                     </div>
@@ -190,8 +182,7 @@
 
                                         <mat-form-field class="col-md-12">
                                             <mat-label>Reason</mat-label>
-                                            <mat-select formControlName="dt_name" class="form-control"
-                                                (selectionChange)="selectChangeReason($event.value)">
+                                            <mat-select formControlName="dt_name" class="form-control" (selectionChange)="selectChangeReason($event.value)">
                                                 <mat-option *ngFor="let name of returnReasonsArr" [value]="name">
                                                     {{name}}
                                                 </mat-option>
@@ -232,8 +223,7 @@
                                         <div class="col-md-12">
                                             <div class="row justify-content-center align-items-center">
                                                 <div class="col-md-12">
-                                                    <button mat-raised-button color="primary" type="submit"
-                                                        class="btn btn-success"> Return
+                                                    <button mat-raised-button color="primary" type="submit" class="btn btn-success"> Return
                                                     </button>
                                                 </div>
                                             </div>
