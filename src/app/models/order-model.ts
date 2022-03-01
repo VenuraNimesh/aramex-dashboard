@@ -11,4 +11,5 @@ export interface Order {
     state: number;
     description: string;
     riderReasons: Array<string>;
+    isReceived: boolean;
 }

@@ -33,14 +33,14 @@ export class DashboardComponent implements AfterViewInit, OnInit {
   returnOrderId: string;
   submitted = false;
 
-  public displayedColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode', 'status', 'return'];
+  public displayedColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode', 'status', 'accepted', 'return'];
   public printingColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode'];
   dataSource: MatTableDataSource<Order>;
 
   closeModal: string | undefined;
 
   @ViewChild('paginator', { static: false }) paginator: MatPaginator;
-  
+
   constructor(
     private orderService: OrderService,
     private riderService: RiderService,
@@ -48,11 +48,11 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     private formBuilder: FormBuilder,
     private snackBar: MatSnackBar,
     private modalService: NgbModal,
-    ) {
+  ) {
 
     this.orderService.getSuccessOrders().subscribe(orderData => {
       this.ordersArr = orderData as Array<Order>;
-      console.log("Orders",this.ordersArr)
+      console.log("Orders", this.ordersArr)
       this.orderCount = this.ordersArr.length;
       this.dataSource = new MatTableDataSource(this.ordersArr);
       this.dataSource.paginator = this.paginator;
@@ -68,7 +68,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
         this.riderCount = this.ridersNameArr.length
       });
       this.ridersNameArr.push("All")
-      console.log("Rider",this.ridersNameArr)
+      console.log("Rider", this.ridersNameArr)
     })
 
     staffUserService.getStaffUserCount().then((sCount => {
@@ -79,16 +79,16 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     this.dataSource = new MatTableDataSource(this.ordersArr);
     this.dataSource.paginator = this.paginator;
   }
-  
+
   get f() { return this.addForm.controls; }
 
-  filterByDate(){
+  filterByDate() {
     const startDate = Date.parse(this.addForm.get('startPicker').value);
     const endDate = Date.parse(this.addForm.get('endPicker').value);
-    console.log("Start,end",startDate)
+    console.log("Start,end", startDate)
 
-    this.orderService.getOrderByDate(startDate, endDate).subscribe((data)=> {
-      console.log("docREd",data)
+    this.orderService.getOrderByDate(startDate, endDate).subscribe((data) => {
+      console.log("docREd", data)
       this.filteredOrdersArr = data;
       this.dataSource = new MatTableDataSource(data);
     })
@@ -98,8 +98,25 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     this.dataSource = new MatTableDataSource(this.ordersArr);
   }
 
+  acceptOrder(orders: Order) {
+    let order = {} as Order;
+    order.isReceived = true;
+
+    this.orderService.updateReturnedOrder(order, orders.orderID).then(() => {
+      this.snackBar.open('Order Received From Rider', 'Undo', {
+        duration: 3000
+      });
+    })
+      .catch(err => {
+        console.log(err)
+        this.snackBar.open('Error', 'Undo', {
+          duration: 3000
+        });
+      })
+  }
+
   selectChangeHandler(event) {
-    if(this.filteredOrdersArr.length != 0){
+    if (this.filteredOrdersArr.length != 0) {
       if (event == "All") {
         this.dataSource = new MatTableDataSource(this.filteredOrdersArr);
       }
@@ -114,7 +131,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
         this.dataSource = new MatTableDataSource(eventOrdersArr);
       }
     }
-    else{
+    else {
       if (event == "All") {
         this.viewAllOrders();
       }
@@ -133,21 +150,21 @@ export class DashboardComponent implements AfterViewInit, OnInit {
 
 
   getCheckboxValues(ev, element) {
-    if(ev.target.checked){
+    if (ev.target.checked) {
       this.printingOrdersArr.push(element);
     }
 
-    else{
+    else {
       let removeIndex = this.printingOrdersArr.findIndex(itm => itm === element);
 
-      if(removeIndex !== -1) {
-        this.printingOrdersArr.splice(removeIndex,1);
+      if (removeIndex !== -1) {
+        this.printingOrdersArr.splice(removeIndex, 1);
       }
     }
-    console.log("Array",this.printingOrdersArr)
+    console.log("Array", this.printingOrdersArr)
   }
 
-  exportOrders(content:any){
+  exportOrders(content: any) {
     this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title', size: 'xl' }).result.then((res) => {
       this.closeModal = `Closed with: ${res}`;
     }, (res) => {
@@ -165,11 +182,11 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     }
   }
 
-  printOrders(){
+  printOrders() {
     //let w = window.open('width=300,height=400')
     window.print();
   }
-  
+
   startAnimationForLineChart(chart) {
     let seq: any, delays: any, durations: any;
     seq = 0;
@@ -318,7 +335,7 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     this.startAnimationForBarChart(websiteViewsChart);
   }
 
-  triggerModal(content: any, element:Order) {
+  triggerModal(content: any, element: Order) {
     this.returnOrderId = element.orderID;
     this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then((res) => {
       this.closeModal = `Closed with: ${res}`;
@@ -327,9 +344,9 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     });
   }
 
-  updateReturnOrder(){
+  updateReturnOrder() {
     this.submitted = true;
-   
+
     if (this.returnForm.invalid) {
       return;
     }
@@ -338,17 +355,17 @@ export class DashboardComponent implements AfterViewInit, OnInit {
     order.description = this.returnForm.get('description').value;
     order.state = 4;
 
-    this.orderService.updateReturnedOrder(order, this.returnOrderId).then(()=>{
+    this.orderService.updateReturnedOrder(order, this.returnOrderId).then(() => {
       this.snackBar.open('Order Returned', 'Undo', {
         duration: 3000
       });
     })
-    .catch(err => {
-      console.log(err)
-      this.snackBar.open('Order Not Returned', 'Undo', {
-        duration: 3000
-      });
-    })
+      .catch(err => {
+        console.log(err)
+        this.snackBar.open('Order Not Returned', 'Undo', {
+          duration: 3000
+        });
+      })
   }
 
 }

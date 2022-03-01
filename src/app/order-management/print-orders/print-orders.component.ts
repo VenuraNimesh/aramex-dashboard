@@ -9,7 +9,7 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material';
 import { ModalDismissReasons, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Rider } from 'app/models/rider-model';
-import jspdf from 'jspdf';  
+import jspdf from 'jspdf';
 import html2canvas from 'html2canvas';
 import autoTable, { Cell, CellHookData } from 'jspdf-autotable'
 
@@ -48,10 +48,10 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
 
   @ViewChild('paginator', { static: false }) paginator: MatPaginator;
 
-  @ViewChild('content', {static: false}) content: ElementRef;
+  @ViewChild('content', { static: false }) content: ElementRef;
 
-  @ViewChild('check', {static: false}) check: ElementRef;
-  
+  @ViewChild('check', { static: false }) check: ElementRef;
+
   constructor(
     private orderService: OrderService,
     private riderService: RiderService,
@@ -59,12 +59,12 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
     private formBuilder: FormBuilder,
     private snackBar: MatSnackBar,
     private modalService: NgbModal,
-    ) {
+  ) {
 
-    
+
     this.orderService.getTodayOrders().subscribe(orderData => {
       this.ordersArr = orderData as Array<Order>;
-      console.log("Orders",this.ordersArr)
+      console.log("Orders", this.ordersArr)
       this.orderCount = this.ordersArr.length;
 
       //Initially printing array is equal to all the orders of the day
@@ -92,10 +92,10 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
       // let riderDetails = {} as any;
       // riderDetails.riderName = "ALL"
       // this.ridersNameArr.push(riderDetails)
-      console.log("Rider",this.ridersNameArr)
+      console.log("Rider", this.ridersNameArr)
     })
 
-   
+
   }
   ngAfterViewInit(): void {
     this.addForm = this.formBuilder.group({
@@ -123,23 +123,23 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
     //   dt_address: new FormControl()
     // })
   }
-  
+
   get f() { return this.addForm.controls; }
   get g() { return this.updateForm.controls; }
 
-  filterByDate(){
+  filterByDate() {
     this.submitted = true;
-   
+
     if (this.addForm.invalid) {
       return;
     }
 
     const startDate = Date.parse(this.addForm.get('startPicker1').value);
     const endDate = Date.parse(this.addForm.get('endPicker1').value);
-    console.log("Start,end",startDate)
+    console.log("Start,end", startDate)
 
-    this.orderService.getOrderByDate(startDate, endDate).subscribe((data)=> {
-      console.log("docREd",data)
+    this.orderService.getOrderByDate(startDate, endDate).subscribe((data) => {
+      console.log("docREd", data)
       this.filteredOrdersArr = data;
       this.printingOrdersArr = data;
       this.dataSource = new MatTableDataSource(data);
@@ -151,12 +151,12 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
   }
 
   selectChangeHandler(event) {
-    this.ridersNameArr.forEach((riderData:any) => {
-      if(riderData.riderName == event)
+    this.ridersNameArr.forEach((riderData: any) => {
+      if (riderData.riderName == event)
         this.newRiderID = riderData.riderID;
     })
-    
-    if(this.filteredOrdersArr.length != 0){
+
+    if (this.filteredOrdersArr.length != 0) {
       if (event == "All") {
         this.dataSource = new MatTableDataSource(this.filteredOrdersArr);
       }
@@ -171,7 +171,7 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
         this.dataSource = new MatTableDataSource(eventOrdersArr);
       }
     }
-    else{
+    else {
       if (event == "All") {
         this.viewAllOrders();
       }
@@ -186,40 +186,40 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
         this.dataSource = new MatTableDataSource(eventOrdersArr);
       }
     }
-    
+
   }
 
 
   getCheckboxValues(ev, element) {
-    if(ev.target.checked){
+    if (ev.target.checked) {
       this.printingOrdersArr.push(element);
     }
 
-    else{
+    else {
       let removeIndex = this.printingOrdersArr.findIndex(itm => itm === element);
 
-      if(removeIndex !== -1) {
-        this.printingOrdersArr.splice(removeIndex,1);
+      if (removeIndex !== -1) {
+        this.printingOrdersArr.splice(removeIndex, 1);
       }
     }
-    console.log("Array",this.printingOrdersArr)
+    console.log("Array", this.printingOrdersArr)
   }
 
-  triggerModal(content: any, element:Order) {
-    console.log("eleme",element)
+  triggerModal(content: any, element: Order) {
+    console.log("eleme", element)
     //Rider dosen't change when try to change the rider when in the same forms
-    this.previousRiderID =  element.riderID;
+    this.previousRiderID = element.riderID;
     //let orderCreatedDate = new Date(element.createdDate).toLocaleString();
     //console.log("orderCreatedDate",orderCreatedDate)
     //this.orderDate = (orderCreatedDate.split(",")[0]).replace(/[/]/g, "-");
     this.orderDate = (element.createdDate).replace(/[/]/g, "-");
-    console.log("orderDate",this.orderDate)
+    console.log("orderDate", this.orderDate)
 
     this.updateOrderID = element.orderID;
 
     this.updateForm.get('dt_address').setValue(element.address);
     this.updateForm.get('dt_rider').setValue(element.rider);
-    
+
     this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then((res) => {
       this.closeModal = `Closed with: ${res}`;
     }, (res) => {
@@ -237,9 +237,9 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
     }
   }
 
-  updateOrder(){
+  updateOrder() {
     this.submitted = true;
-   
+
     if (this.updateForm.invalid) {
       return;
     }
@@ -250,171 +250,174 @@ export class PrintOrdersComponent implements AfterViewInit, OnInit {
     order.riderID = this.newRiderID;
     order.address = this.updateForm.get('dt_address').value;
 
-    console.log("ordesChange",order)
-   
-    this.orderService.updateOrders(order, this.previousRiderID, this.newRiderID, this.orderDate).then(()=>{
+    console.log("ordesChange", order)
+
+    this.orderService.updateOrders(order, this.previousRiderID, this.newRiderID, this.orderDate).then(() => {
       this.snackBar.open('Order Updated', 'Undo', {
         duration: 3000
       });
     })
-    .catch(err => {
-      console.log(err)
-      this.snackBar.open('Order Not Updated', 'Undo', {
-        duration: 3000
-      });
-    })
+      .catch(err => {
+        console.log(err)
+        this.snackBar.open('Order Not Updated', 'Undo', {
+          duration: 3000
+        });
+      })
   }
 
-  printOrders(){
+  printOrders() {
     //let w = window.open('width=300,height=400')
     //window.print();
-    
-   
+
+
     //let DATA = doc.autoTableHtmlToJson()
-  //const doc: jspdf = new jspdf("p", "mm", "a4");
-  // console.log("Printing",this.printingOrdersArr)
-  let DATA = document.getElementById('hello');
-  let DATA3 = document.getElementsByClassName('.checkx');
-  let DATA2 = document.querySelectorAll<HTMLElement>('.checkx')
+    //const doc: jspdf = new jspdf("p", "mm", "a4");
+    // console.log("Printing",this.printingOrdersArr)
+    let DATA = document.getElementById('hello');
+    let DATA3 = document.getElementsByClassName('.checkx');
+    let DATA2 = document.querySelectorAll<HTMLElement>('.checkx')
+    let DATA4 = document.querySelectorAll<HTMLElement>('.editbtn')
 
-  for (var i = 0; i < DATA2.length; i ++) {
-    DATA2[i].style.display = 'none';
-}
-  
+    for (var i = 0; i < DATA2.length; i++) {
+      DATA2[i].style.display = 'none';
+      DATA4[i].style.display = 'none';
+    }
 
-  //let DATA1 = DATA.removeChild(DATA3);
-  console.log("data",DATA)
-  console.log("data3",DATA3)
 
-  html2canvas(DATA).then(canvas => {
-        
-    let fileWidth = 208;
-    let fileHeight = canvas.height * fileWidth / canvas.width;
-    
-   const FILEURI = canvas.toDataURL('image/png')
-    let PDF = new jspdf('p', 'mm', 'a4');
-    let position = 0;
-    PDF.addImage(FILEURI, 'PNG', 0, position, fileWidth, fileHeight)
-    
-    //PDF.save('angular-demo.pdf');
-    PDF.output("dataurlnewwindow");
-    PDF.save('AramexReport.pdf')
+    //let DATA1 = DATA.removeChild(DATA3);
+    console.log("data", DATA)
+    console.log("data3", DATA3)
 
-    for (var i = 0; i < DATA2.length; i ++) {
-      DATA2[i].style.display = 'visible';
+    html2canvas(DATA).then(canvas => {
+
+      let fileWidth = 208;
+      let fileHeight = canvas.height * fileWidth / canvas.width;
+
+      const FILEURI = canvas.toDataURL('image/png')
+      let PDF = new jspdf('p', 'mm', 'a4');
+      let position = 0;
+      PDF.addImage(FILEURI, 'PNG', 0, position, fileWidth, fileHeight)
+
+      //PDF.save('angular-demo.pdf');
+      //PDF.output("dataurlnewwindow");
+      PDF.save('AramexReport.pdf')
+
+      for (var i = 0; i < DATA2.length; i++) {
+        DATA2[i].style.display = 'visible';
+        DATA4[i].style.display = 'visible';
+      }
+    });
+
+    //   let doc = new jspdf('p', 'mm', 'a4');
+    //   const col = [["Order Id", "Customer Name", "Address", "COD Amount", "Date", "QR"]];
+    //   let rows = [[]];
+    //   let rider: string;
+    //   let qrCode;
+
+    //   //var data = doc.autoTableHtmlToJson(tablaDatos[0]);
+
+    //   this.printingOrdersArr.forEach(element => {
+
+    //     if(element.qrCode){
+    //       qrCode = 'data:image/png;base64,'+element.qrCode;
+    //       console.log("QR", qrCode)
+    //     }
+    //     let image = doc.addImage(qrCode, 'PNG', 15, 15, 10, 10);
+    //     console.log("Image",image)
+
+    //     let temp = [element.orderID, element.customerName, element.address, element.codAmount, element.createdDate ];
+    //     //temp.push(doc.addImage(qrCode, 'JPEG', 15, 15, 10, 10))
+    //     console.log("Temp",temp)
+    //     rows.push(temp);
+    //     rider = element.rider;
+    //   });
+
+    //   autoTable(doc, {
+    //     head: col,
+    //     body: rows,
+    //     didDrawPage: (dataArg) => { 
+    //       dataArg.table.body.forEach(cells => {
+    //       let td = cells.raw;
+
+    //         //console.log("Body",cells)
+    //       })
+
+    //       // if(qrCode){
+    //       //   doc.addImage(qrCode, 'JPEG', 180, 50, 10, 10)
+    //       // }
+    //      doc.text(rider, dataArg.settings.margin.left, 10);
+    //     }
+    // }); 
+    // //doc.addImage(qrCode, 'PNG',15, 40, 180, 160);
+    // doc.save('table.pdf');
   }
-  });     
 
-//   let doc = new jspdf('p', 'mm', 'a4');
-//   const col = [["Order Id", "Customer Name", "Address", "COD Amount", "Date", "QR"]];
-//   let rows = [[]];
-//   let rider: string;
-//   let qrCode;
+  printingOrdersUsingArray() {
+    let DATA = document.getElementById('content');
+    console.log("data", DATA)
 
-//   //var data = doc.autoTableHtmlToJson(tablaDatos[0]);
-  
-//   this.printingOrdersArr.forEach(element => {
+    let doc = new jspdf('p', 'mm', 'a4');
+    const col = [["Order Id", "Customer Name", "Address", "COD Amount", "Date", "QR"]];
+    let rows = [[]];
+    let rider: string;
+    let qrCode;
 
-//     if(element.qrCode){
-//       qrCode = 'data:image/png;base64,'+element.qrCode;
-//       console.log("QR", qrCode)
-//     }
-//     let image = doc.addImage(qrCode, 'PNG', 15, 15, 10, 10);
-//     console.log("Image",image)
-    
-//     let temp = [element.orderID, element.customerName, element.address, element.codAmount, element.createdDate ];
-//     //temp.push(doc.addImage(qrCode, 'JPEG', 15, 15, 10, 10))
-//     console.log("Temp",temp)
-//     rows.push(temp);
-//     rider = element.rider;
-//   });
+    this.printingOrdersArr.forEach(element => {
 
-//   autoTable(doc, {
-//     head: col,
-//     body: rows,
-//     didDrawPage: (dataArg) => { 
-//       dataArg.table.body.forEach(cells => {
-//       let td = cells.raw;
-        
-//         //console.log("Body",cells)
-//       })
-     
-//       // if(qrCode){
-//       //   doc.addImage(qrCode, 'JPEG', 180, 50, 10, 10)
-//       // }
-//      doc.text(rider, dataArg.settings.margin.left, 10);
-//     }
-// }); 
-// //doc.addImage(qrCode, 'PNG',15, 40, 180, 160);
-// doc.save('table.pdf');
-}
+      if (element.qrCode) {
+        qrCode = 'data:image/png;base64,' + element.qrCode;
+        console.log("QR", qrCode)
+      }
+      let image = doc.addImage(qrCode, 'PNG', 15, 15, 10, 10);
+      console.log("Image", image)
 
-printingOrdersUsingArray(){
-  let DATA = document.getElementById('content');
-  console.log("data",DATA)
+      let temp = [element.orderID, element.customerName, element.address, element.codAmount, element.createdDate];
+      //temp.push(doc.addImage(qrCode, 'JPEG', 15, 15, 10, 10))
+      console.log("Temp", temp)
+      rows.push(temp);
+      rider = element.rider;
+    });
 
-  let doc = new jspdf('p', 'mm', 'a4');
-  const col = [["Order Id", "Customer Name", "Address", "COD Amount", "Date", "QR"]];
-  let rows = [[]];
-  let rider: string;
-  let qrCode;
+    autoTable(doc, {
+      head: col,
+      body: rows,
+      didDrawPage: (dataArg) => {
+        dataArg.table.body.forEach(cells => {
+          let td = cells.raw;
 
-  this.printingOrdersArr.forEach(element => {
+          //console.log("Body",cells)
+        })
 
-    if(element.qrCode){
-      qrCode = 'data:image/png;base64,'+element.qrCode;
-      console.log("QR", qrCode)
-    }
-    let image = doc.addImage(qrCode, 'PNG', 15, 15, 10, 10);
-    console.log("Image",image)
-    
-    let temp = [element.orderID, element.customerName, element.address, element.codAmount, element.createdDate ];
-    //temp.push(doc.addImage(qrCode, 'JPEG', 15, 15, 10, 10))
-    console.log("Temp",temp)
-    rows.push(temp);
-    rider = element.rider;
-  });
+        // if(qrCode){
+        //   doc.addImage(qrCode, 'JPEG', 180, 50, 10, 10)
+        // }
+        doc.text(rider, dataArg.settings.margin.left, 10);
+      }
+    });
+    //doc.addImage(qrCode, 'PNG',15, 40, 180, 160);
+    doc.save('table.pdf');
+  }
 
-  autoTable(doc, {
-    head: col,
-    body: rows,
-    didDrawPage: (dataArg) => { 
-      dataArg.table.body.forEach(cells => {
-      let td = cells.raw;
-        
-        //console.log("Body",cells)
-      })
-     
-      // if(qrCode){
-      //   doc.addImage(qrCode, 'JPEG', 180, 50, 10, 10)
-      // }
-     doc.text(rider, dataArg.settings.margin.left, 10);
-    }
-}); 
-//doc.addImage(qrCode, 'PNG',15, 40, 180, 160);
-doc.save('table.pdf');
-}
+  // printOrderss(){
+  //   let doc = new jspdf('p', 'mm', 'a4');
+  // autoTable(doc, {
+  //   html: '#mytable',
+  //   bodyStyles: {minCellHeight: 15},
+  //   didDrawCell: function(data) {
+  //     if (data.column.index === 5 && data.cell.section === 'body') {
+  //        var td = data.cell.raw;
+  //        var img = td.getElementsByTagName('img')[0];
+  //        var dim = data.cell.height - data.cell.padding('vertical');
+  //        var textPos = data.cell.textPos;
+  //        doc.addImage(img.src, textPos.x,  textPos.y, dim, dim);
+  //     }
+  //   }
+  // });
 
-// printOrderss(){
-//   let doc = new jspdf('p', 'mm', 'a4');
-// autoTable(doc, {
-//   html: '#mytable',
-//   bodyStyles: {minCellHeight: 15},
-//   didDrawCell: function(data) {
-//     if (data.column.index === 5 && data.cell.section === 'body') {
-//        var td = data.cell.raw;
-//        var img = td.getElementsByTagName('img')[0];
-//        var dim = data.cell.height - data.cell.padding('vertical');
-//        var textPos = data.cell.textPos;
-//        doc.addImage(img.src, textPos.x,  textPos.y, dim, dim);
-//     }
-//   }
-// });
+  //     doc.save("table.pdf");
 
-//     doc.save("table.pdf");
-  
-// }
+  // }
 
-  
+
 
 }

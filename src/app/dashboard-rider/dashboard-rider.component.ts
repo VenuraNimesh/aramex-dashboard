@@ -24,7 +24,7 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
     staffUserCount: String;
     orderCount: any;
     ordersArr: any;
-    returnReasonsArr: Array<string> = ['No Reply', 'No Response', 'Nobody', 'Unhappy Customer'];
+    returnReasonsArr: Array<string> = ['No Reply', 'No Response', 'Nobody', 'Unhappy Customer', 'Other'];
     returnReasonsUptoDate: Array<string> = [];
 
     printingOrdersArr: Array<Order> = [];
@@ -39,7 +39,7 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
     returnForm: FormGroup;
     submitted = false;
 
-    public displayedColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode', 'status', 'success', 'return'];
+    public displayedColumns: string[] = ['orderID', 'customerName', 'address', 'codAmount', 'createdDate', 'rider', 'qrCode', 'status', 'returnStatus', 'success', 'return'];
     dataSource: MatTableDataSource<Order>;
 
     closeModal: string | undefined;
@@ -235,6 +235,7 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
             console.log("this.returnReasonsUptoDate",this.returnReasonsUptoDate)
             order.riderReasons.push(this.riderReturnReason);
             order.state = this.riderAttempt + 1;
+            order.isReceived = false;
 
             this.orderService.updateReturnedOrder(order, this.returnOrderId).then(() => {
                 this.snackBar.open('Order Returned', 'Undo', {

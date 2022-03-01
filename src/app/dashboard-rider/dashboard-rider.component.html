@@ -137,6 +137,27 @@
                                     </td>
                                 </ng-container>
 
+                                <ng-container matColumnDef="returnStatus">
+                                    <th mat-header-cell *matHeaderCellDef> Return Status </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <div *ngIf="element.isReceived && (element.state === 1 || element.state === 2 || element.state === 3); then content else not_received">
+                                        </div>
+
+                                        <ng-template #content>
+                                            Received by Hub
+                                        </ng-template>
+
+                                        <ng-template #not_received>
+                                            <ng-container *ngIf="element.state === 1 || element.state === 2 || element.state === 3">
+                                                Pending Handover to Hub
+                                            </ng-container>
+
+
+
+                                        </ng-template>
+                                    </td>
+                                </ng-container>
+
                                 <ng-container matColumnDef="success">
                                     <th mat-header-cell *matHeaderCellDef> </th>
                                     <td mat-cell *matCellDef="let element">

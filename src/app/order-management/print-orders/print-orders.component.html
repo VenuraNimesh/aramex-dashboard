@@ -109,13 +109,13 @@
                                                             Processing
                                                         </div>
                                                         <div *ngSwitchCase="1">
-                                                            Attempt 1
+                                                            <i class="material-icons">filter_1</i>
                                                         </div>
                                                         <div *ngSwitchCase="2">
-                                                            Attempt 2
+                                                            <i class="material-icons">filter_2</i>
                                                         </div>
                                                         <div *ngSwitchCase="3">
-                                                            Attempt 3
+                                                            <i class="material-icons">filter_3</i>
                                                         </div>
                                                         <div *ngSwitchCase="4">
                                                             Returned To Aramex
@@ -141,7 +141,7 @@
                                             <ng-container matColumnDef="edit">
                                                 <th mat-header-cell *matHeaderCellDef> </th>
                                                 <td mat-cell *matCellDef="let element">
-                                                    <button mat-raised-button type="button" matTooltip="Edit Rider" [matTooltipPosition]="'above'" class="btn btn-primary btn-link btn-sm btn-just-icon" (click)="triggerModal(modalData, element)">
+                                                    <button mat-raised-button type="button" matTooltip="Edit Rider" [matTooltipPosition]="'above'" class="btn btn-primary btn-link btn-sm btn-just-icon editbtn" (click)="triggerModal(modalData, element)">
                                                             <i class="material-icons">edit</i>
                                                         </button>
                                                 </td>
