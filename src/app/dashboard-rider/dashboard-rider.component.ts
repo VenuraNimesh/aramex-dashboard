@@ -54,13 +54,13 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
         private snackBar: MatSnackBar,
         private riderOrderService: RiderOrdersService
     ) {
-        console.log("user", localStorage.getItem("userId"))
-        this.subscription = this.riderOrderService.getAllRiderOrders().subscribe(async orderData => {
-            this.ordersArr = await orderData as any;
-            console.log("OrderA", this.ordersArr)
-            this.orderCount = this.ordersArr.length;
-            this.dataSource = new MatTableDataSource(this.ordersArr);
-        })
+        // console.log("user", localStorage.getItem("userId"))
+        // this.subscription = this.riderOrderService.getAllRiderOrders().subscribe(async orderData => {
+        //     this.ordersArr = await orderData as any;
+        //     console.log("OrderA", this.ordersArr)
+        //     this.orderCount = this.ordersArr.length;
+        //     this.dataSource = new MatTableDataSource(this.ordersArr);
+        // })
 
         // const docref = this.firestore.collection('rider-table').doc( 'venolishehara@gmail.com' + '/orders/' + '4-1-2022');
         // docref.get().toPromise().then((snap) => {
@@ -116,6 +116,14 @@ export class DashboardRiderComponent implements AfterViewInit, OnInit {
     //     }))
     // }
     ngAfterViewInit(): void {
+        console.log("user", localStorage.getItem("userId"))
+        this.subscription = this.riderOrderService.getAllRiderOrders().subscribe(async orderData => {
+            this.ordersArr = await orderData as any;
+            console.log("OrderA", this.ordersArr)
+            this.orderCount = this.ordersArr.length;
+            this.dataSource = new MatTableDataSource(this.ordersArr);
+        })
+
         this.dataSource = new MatTableDataSource(this.ordersArr);
         this.dataSource.paginator = this.paginator;
         this.orderCount = this.ordersArr.length;

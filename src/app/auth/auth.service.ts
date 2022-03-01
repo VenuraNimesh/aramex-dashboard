@@ -195,9 +195,9 @@ export class AuthService {
 
                                             if (rider.isActive == true) {
                                                 this.loggedIn.next(true);
+                                                localStorage.setItem('userId', rider.email);
                                                 resolve();
                                                 this.role.next(rider.role);
-                                                localStorage.setItem('userId', rider.email);
                                                 localStorage.setItem('role', rider.role);
                                                 console.log(localStorage.getItem('role'))
                                                 this.router.navigate(['/dashboard-rider']);
@@ -245,6 +245,10 @@ export class AuthService {
     logout() {
         this.loggedIn.next(false);
         localStorage.removeItem('role');
+        localStorage.removeItem('userId');
+
+     // this.loggedIn = new BehaviorSubject<boolean>(null);
+     // this.role = new BehaviorSubject<String>(null);
         localStorage.clear();
         this.router.navigate(['/login']);
         this.afAuth.auth.signOut()
