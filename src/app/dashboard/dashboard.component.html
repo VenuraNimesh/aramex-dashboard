@@ -230,7 +230,7 @@
                                         <td mat-cell *matCellDef="let element">
                                             <div class="form-check">
                                                 <div class="full-width">
-                                                    <button mat-raised-button style="background-color: brown;" class="btn btn-success pull-right" type="button" (click)="triggerModal(modalData, element)">Return</button>
+                                                    <button mat-raised-button style="background-color: brown;" class="btn btn-success pull-right" type="button" (click)="triggerModal(modalData, element)" [disabled]="element.state === -1">Return</button>
                                                 </div>
                                             </div>
                                         </td>

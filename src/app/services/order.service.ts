@@ -213,7 +213,7 @@ export class OrderService {
 
     const timeOfYesterDay = Date.now() - (24 * 60 * 60 * 1000);
 
-    const todayOrders = this.firestore.collection('order-table', ref => ref.where('createdDate', '>=', timeOfYesterDay).where('createdDate', '<=', nowTime) && ref.where('state', '!=', 4));
+    const todayOrders = this.firestore.collection('order-table', ref => ref.where('createdDate', '>=', timeOfYesterDay).where('createdDate', '<=', nowTime));
     todayOrders.snapshotChanges()
       .subscribe(orderSnapshot => {
         this.todayOrdersArr = [];

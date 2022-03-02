@@ -68,10 +68,7 @@
                                     <ng-container matColumnDef="edit">
                                         <th mat-header-cell *matHeaderCellDef> </th>
                                         <td mat-cell *matCellDef="let element">
-                                            <button mat-raised-button type="button" matTooltip="Edit Task"
-                                                [matTooltipPosition]="'above'"
-                                                class="btn btn-primary btn-link btn-sm btn-just-icon"
-                                                (click)="triggerModal(modalData, element)">
+                                            <button mat-raised-button type="button" matTooltip="Edit Task" [matTooltipPosition]="'above'" class="btn btn-primary btn-link btn-sm btn-just-icon" (click)="triggerModal(modalData, element)">
                                                 <i class="material-icons">edit</i>
                                             </button>
                                         </td>
@@ -80,10 +77,7 @@
                                     <ng-container matColumnDef="delete">
                                         <th mat-header-cell *matHeaderCellDef> </th>
                                         <td mat-cell *matCellDef="let element">
-                                            <button mat-raised-button type="button" matTooltip="Remove"
-                                                [matTooltipPosition]="'above'"
-                                                class="btn btn-danger btn-link btn-sm btn-just-icon"
-                                                (click)="deleteRider(element.nic)">
+                                            <button mat-raised-button type="button" matTooltip="Remove" [matTooltipPosition]="'above'" class="btn btn-danger btn-link btn-sm btn-just-icon" (click)="deleteRider(element.email)">
                                                 <i class="material-icons">close</i>
                                             </button>
                                         </td>
@@ -104,8 +98,7 @@
                                     <ng-template #modalData let-modal>
                                         <div class="modal-header">
                                             <h4 class="modal-title" id="modal-basic-title">Update</h4>
-                                            <button type="button" class="close" aria-label="Close"
-                                                (click)="modal.dismiss('Cross click')">
+                                            <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
                                                 <span aria-hidden="true">×</span>
                                             </button>
                                         </div>
@@ -114,13 +107,10 @@
                                             <div class="col-md-12">
                                                 <mat-form-field class="full-width">
                                                     <mat-label>Full Name</mat-label>
-                                                    <input matInput placeholder="Full Name" formControlName="dt_fname"
-                                                        class="form-control"
-                                                        [ngClass]="{ 'is-invalid': submitted && f.dt_fname.errors }">
+                                                    <input matInput placeholder="Full Name" formControlName="dt_fname" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_fname.errors }">
                                                 </mat-form-field>
                                                 <div *ngIf="submitted && !!f.dt_fname.errors" class="invalid-feedback">
-                                                    <div *ngIf="!!f.dt_fname.errors.required" style="color: red">Full
-                                                        Name is required
+                                                    <div *ngIf="!!f.dt_fname.errors.required" style="color: red">Full Name is required
                                                     </div>
                                                 </div>
                                             </div>
@@ -138,13 +128,10 @@
                                             <div class="col-md-12">
                                                 <mat-form-field class="full-width">
                                                     <mat-label>NIC*</mat-label>
-                                                    <input matInput placeholder="NIC" formControlName="dt_nic"
-                                                        class="form-control"
-                                                        [ngClass]="{ 'is-invalid': submitted && f.dt_nic.errors }">
+                                                    <input matInput placeholder="NIC" formControlName="dt_nic" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_nic.errors }">
                                                 </mat-form-field>
                                                 <div *ngIf="submitted && !!f.dt_nic.errors" class="invalid-feedback">
-                                                    <div *ngIf="!!f.dt_nic.errors.required" style="color: red">NIC is
-                                                        required
+                                                    <div *ngIf="!!f.dt_nic.errors.required" style="color: red">NIC is required
                                                     </div>
                                                 </div>
                                             </div>
@@ -152,12 +139,9 @@
                                             <div class="col-md-12">
                                                 <mat-form-field class="full-width">
                                                     <mat-label>Address*</mat-label>
-                                                    <input matInput placeholder="Address" formControlName="dt_address"
-                                                        class="form-control"
-                                                        [ngClass]="{ 'is-invalid': submitted && f.dt_address.errors }">
+                                                    <input matInput placeholder="Address" formControlName="dt_address" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_address.errors }">
                                                 </mat-form-field>
-                                                <div *ngIf="submitted && !!f.dt_address.errors"
-                                                    class="invalid-feedback">
+                                                <div *ngIf="submitted && !!f.dt_address.errors" class="invalid-feedback">
                                                     <div *ngIf="!!f.dt_address.errors.required" style="color: red">
                                                         Address is required
                                                     </div>
@@ -167,17 +151,14 @@
                                             <div class="col-md-12">
                                                 <mat-form-field class="full-width">
                                                     <mat-label>Branch</mat-label>
-                                                    <input matInput placeholder="Branch (Optional)"
-                                                        formControlName="dt_branch" class="form-control">
+                                                    <input matInput placeholder="Branch (Optional)" formControlName="dt_branch" class="form-control">
                                                 </mat-form-field>
                                             </div>
 
                                             <div class="col-md-12">
                                                 <mat-form-field class="full-width">
                                                     <mat-label>Contact Number*</mat-label>
-                                                    <input matInput placeholder="Contact Number"
-                                                        formControlName="dt_number" class="form-control"
-                                                        [ngClass]="{ 'is-invalid': submitted && f.dt_number.errors }">
+                                                    <input matInput placeholder="Contact Number" formControlName="dt_number" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_number.errors }">
                                                 </mat-form-field>
                                                 <div *ngIf="submitted && !!f.dt_number.errors" class="invalid-feedback">
                                                     <div *ngIf="!!f.dt_number.errors.required" style="color: red">
@@ -189,13 +170,10 @@
                                             <div class="col-md-12">
                                                 <mat-form-field class="full-width">
                                                     <mat-label>Vehicle Type*</mat-label>
-                                                    <input matInput placeholder="Vehicle Type"
-                                                        formControlName="dt_vtype" class="form-control"
-                                                        [ngClass]="{ 'is-invalid': submitted && f.dt_vtype.errors }">
+                                                    <input matInput placeholder="Vehicle Type" formControlName="dt_vtype" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_vtype.errors }">
                                                 </mat-form-field>
                                                 <div *ngIf="submitted && !!f.dt_vtype.errors" class="invalid-feedback">
-                                                    <div *ngIf="!!f.dt_vtype.errors.required" style="color: red">Vehicle
-                                                        Type is required
+                                                    <div *ngIf="!!f.dt_vtype.errors.required" style="color: red">Vehicle Type is required
                                                     </div>
                                                 </div>
                                             </div>
@@ -203,12 +181,9 @@
                                             <div class="col-md-12">
                                                 <mat-form-field class="full-width">
                                                     <mat-label>Vehicle Number*</mat-label>
-                                                    <input matInput placeholder="Vehicle Number"
-                                                        formControlName="dt_vnumber" class="form-control"
-                                                        [ngClass]="{ 'is-invalid': submitted && f.dt_vnumber.errors }">
+                                                    <input matInput placeholder="Vehicle Number" formControlName="dt_vnumber" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dt_vnumber.errors }">
                                                 </mat-form-field>
-                                                <div *ngIf="submitted && !!f.dt_vnumber.errors"
-                                                    class="invalid-feedback">
+                                                <div *ngIf="submitted && !!f.dt_vnumber.errors" class="invalid-feedback">
                                                     <div *ngIf="!!f.dt_vnumber.errors.required" style="color: red">
                                                         Vehicle Number is required
                                                     </div>
@@ -218,8 +193,7 @@
                                             <div class="col-md-12">
                                                 <div class="row justify-content-center align-items-center">
                                                     <div class="col-md-12">
-                                                        <button mat-raised-button color="primary" type="submit"
-                                                            class="btn btn-success">Update Rider
+                                                        <button mat-raised-button color="primary" type="submit" class="btn btn-success">Update Rider
                                                         </button>
                                                     </div>
                                                 </div>
